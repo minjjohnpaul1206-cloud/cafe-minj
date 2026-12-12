@@ -28,6 +28,9 @@ window.CAFE = {
     /* Illustrated portrait (arch, transparent corners): used on the street card
        and in the speech bubble. */
     illustration: "assets/barista.webp",
+    /* Painted café (back wall, window, counter front, floor), drawn with Nano Banana 3.
+       Everything you can click stays live on top of it. Set to null for the flat drawing. */
+    interiorArt: "assets/interior.webp",
     /* The barista behind the counter: your illustration, cut out.
        Set to null to use the hand-drawn animated barista instead. */
     baristaImage: "assets/pose-stand.webp",

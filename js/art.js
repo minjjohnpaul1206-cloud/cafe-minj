@@ -259,47 +259,47 @@ window.ART = (function () {
 
   /* where each pose image sits so the heads line up (head centred on x = 0, hair top at y = 205) */
   const POSE_BOX = {
-    idle: [-153, 204, 310, 375],   // standing, arms down (Gemini sheet 1)
-    blink: [-153, 204, 310, 375],
-    talk1: [-153, 204, 310, 375],
-    talk2: [-153, 204, 310, 375],
-    hands: [-202, 205, 411, 405],
-    walk: [-147, 204, 311, 412],
-    serve: [-162, 170, 329, 427],
-    reach: [-100, 181, 349, 421],
-    plate: [-155, 170, 315, 451],
-    togo: [-192, 170, 352, 429],
-    write: [-129, 204, 325, 414],
-    book: [-156, 170, 315, 451],
-    frame: [-156, 170, 315, 451],
-    cloche: [-231, 204, 457, 442],
-    espresso: [-118, 204, 329, 398],
+    idle: [-153,  203,  312,  376],   // standing, arms down (Nano Banana 3 sheet 1)
+    blink: [-153,  203,  312,  376],
+    talk1: [-153,  203,  311,  376],
+    talk2: [-153,  203,  312,  376],
+    hands: [-176,  203,  345,  407],
+    walk: [-172,  204,  349,  412],
+    serve: [-155,  169,  314,  402],
+    reach: [-124,  144,  346,  458],
+    plate: [-155,  170,  315,  416],
+    togo: [-184,  170,  359,  402],
+    write: [-144,  201,  332,  411],
+    book: [-155,  170,  315,  416],
+    frame: [-155,  170,  315,  416],
+    cloche: [-252,  203,  525,  443],
+    espresso: [-124,  201,  352,  385],
     /* frames for the small animations (hello wave, talking, reactions, tongs, writing on the cup) */
-    wave1: [-153, 204, 324, 384],
-    wave2: [-160, 204, 325, 384],
-    wave3: [-222, 205, 438, 404],
-    shrug: [-204, 204, 383, 412],
-    tada: [-233, 205, 459, 407],
-    crossed: [-141, 205, 288, 404],
-    think: [-146, 205, 295, 386],
-    phone: [-173, 205, 384, 406],
-    laugh: [-153, 205, 311, 399],
-    point: [-171, 205, 328, 392],
-    thumbs: [-155, 205, 313, 405],
-    bill: [-155, 170, 311, 434],
-    jar: [-152, 170, 310, 434],
-    brew: [-88, 204, 338, 395],
-    tongs1: [-188, 204, 384, 397],
-    tongs2: [-176, 204, 333, 397],
-    tongs3: [-200, 204, 437, 444],
-    write1: [-129, 204, 325, 414],
-    write2: [-129, 204, 325, 414],
-    write3: [-129, 204, 325, 414],
-    write4: [-129, 204, 325, 414],
-    write5: [-176, 204, 373, 414],
+    wave1: [-191,  202,  350,  386],
+    wave2: [-231,  203,  389,  385],
+    wave3: [-219,  204,  377,  405],
+    shrug: [-222,  204,  449,  395],
+    tada: [-250,  204,  462,  401],
+    crossed: [-134,  204,  271,  403],
+    think: [-142,  204,  300,  387],
+    phone: [-171,  204,  332,  401],
+    laugh: [-152,  204,  311,  400],
+    point: [-237,  204,  395,  393],
+    thumbs: [-181,  204,  340,  396],
+    bill: [-156,  170,  317,  411],
+    jar: [-155,  170,  315,  411],
+    brew: [-150,  203,  387,  385],
+    tongs1: [-257,  204,  468,  397],
+    tongs2: [-226,  202,  387,  399],
+    tongs3: [-226,  201,  497,  447],
+    write1: [-144,  201,  332,  411],
+    write2: [-144,  201,  332,  411],
+    write3: [-144,  201,  332,  411],
+    write4: [-144,  201,  332,  411],
+    write5: [-196,  199,  399,  416],
   };
   /* how much taller each Christmas frame is (the Santa cap), as a share of the normal frame's height */
-  const XMAS_CAP = {"bill": 0.1189, "blink": 0.1377, "book": 0.1129, "brew": 0.1307, "cloche": 0.1153, "crossed": 0.1292, "espresso": 0.1294, "frame": 0.1129, "hands": 0.1274, "jar": 0.1174, "laugh": 0.157, "phone": 0.1288, "plate": 0.1146, "point": 0.1316, "reach": 0.1807, "serve": 0.121, "shrug": 0.1236, "idle": 0.1377, "tada": 0.1268, "talk1": 0.1377, "talk2": 0.1377, "think": 0.1338, "thumbs": 0.1274, "togo": 0.1188, "tongs1": 0.213, "tongs2": 0.1285, "tongs3": 0.1147, "walk": 0.1643, "wave1": 0.1345, "wave2": 0.1345, "wave3": 0.1276, "write": 0.1248, "write1": 0.1248, "write2": 0.1248, "write3": 0.1248, "write4": 0.1248, "write5": 0.1215};
+  const XMAS_CAP = {"bill": 0.116, "blink": 0.125, "book": 0.1146, "brew": 0.1187, "cloche": 0.1061, "crossed": 0.1184, "espresso": 0.1156, "frame": 0.1146, "hands": 0.1171, "idle": 0.1267, "jar": 0.1144, "laugh": 0.1192, "phone": 0.1188, "plate": 0.1146, "point": 0.1213, "reach": 0.0028, "serve": 0.117, "shrug": 0.1207, "tada": 0.1188, "talk1": 0.1267, "talk2": 0.125, "think": 0.1231, "thumbs": 0.1205, "togo": 0.117, "tongs1": 0.1201, "tongs2": 0.1163, "tongs3": 0.1023, "walk": 0.1158, "wave1": 0.1219, "wave2": 0.1221, "wave3": 0.1176, "write": 0.116, "write1": 0.116, "write2": 0.116, "write3": 0.116, "write4": 0.116, "write5": 0.113};
   function barista(initials = "JPM", img = null, poses = null) {
     /* the illustration version: picture poses that walk, lean, reach and serve */
     if (img) {
@@ -374,6 +374,7 @@ window.ART = (function () {
   /* ---------- the inside of the café (viewBox 0 0 1600 900) ---------- */
   function interior(person, shelves, rules, books = [], certs = [], season = "") {
     const initials = person.name.split(" ").map(w => w[0]).join("").slice(0, 3);
+    const paint = person.interiorArt;
     const jarSlots = [0, 1, 2, 3, 4].map(i => 420 + i * 74);
     const lamp = x => `<g class="lamp"><path d="M${x},0 L${x},118" stroke="#2A2A26" stroke-width="2"/>
       <circle cx="${x}" cy="170" r="120" fill="url(#lampGlow)"/>
@@ -431,10 +432,11 @@ window.ART = (function () {
       </defs>
 
       <!-- wall -->
+      ${paint ? `<image href="${paint}" x="0" y="0" width="1600" height="800" preserveAspectRatio="none"/>` : `
       <rect width="1600" height="800" fill="url(#wall)"/>
       <rect width="1600" height="64" fill="${C.mintDeep}"/><rect y="64" width="1600" height="8" fill="${C.teak}"/>
       <rect y="470" width="1600" height="100" fill="${C.teakDark}"/>
-      <g opacity=".14">${Array.from({ length: 17 }, (_, i) => `<rect x="${i * 100 - 10}" y="480" width="70" height="80" rx="4" fill="none" stroke="#000" stroke-width="3"/>`).join("")}</g>
+      <g opacity=".14">${Array.from({ length: 17 }, (_, i) => `<rect x="${i * 100 - 10}" y="480" width="70" height="80" rx="4" fill="none" stroke="#000" stroke-width="3"/>`).join("")}</g>`}
 
       <!-- ceiling fan -->
       <g transform="translate(400,0)"><rect x="-3" y="0" width="6" height="40" fill="#2A2A26"/><ellipse cx="0" cy="46" rx="20" ry="9" fill="#2A2A26"/>
@@ -498,7 +500,7 @@ window.ART = (function () {
 
       <!-- window onto the Andaman sea -->
       <g id="sea-window">
-        <clipPath id="seaclip"><path d="M1364,346 L1364,196 Q1364,136 1445,136 Q1526,136 1526,196 L1526,346 Z"/></clipPath>
+        ${paint ? "" : `        <clipPath id="seaclip"><path d="M1364,346 L1364,196 Q1364,136 1445,136 Q1526,136 1526,196 L1526,346 Z"/></clipPath>
         <path d="M1350,358 L1350,192 Q1350,120 1445,120 Q1540,120 1540,192 L1540,358 Z" fill="${C.teak}"/>
         <g clip-path="url(#seaclip)">
           <rect x="1360" y="130" width="170" height="220" fill="url(#dusk)"/>
@@ -512,7 +514,7 @@ window.ART = (function () {
         </g>
         <path d="M1445,136 L1445,346 M1364,262 L1526,262" stroke="${C.teak}" stroke-width="7"/>
         <rect x="1340" y="352" width="210" height="10" rx="3" fill="${C.ivory}"/>
-        ${shell(1372, 352, .7)}${starfish(1520, 344, 9, 14)}
+        ${shell(1372, 352, .7)}${starfish(1520, 344, 9, 14)}`}
         <rect x="1366" y="370" width="158" height="26" rx="4" fill="${C.gold}"/>
         <text x="1445" y="389" text-anchor="middle" font-family="Mukta, sans-serif" font-weight="700" font-size="14" fill="${C.bottleInk}">Port Blair, Andamans</text>
       </g>
@@ -522,13 +524,16 @@ window.ART = (function () {
       ${barista(initials, person.baristaImage, person.baristaPoses)}
 
       <!-- counter -->
+      ${paint ? `<clipPath id="counterclip"><rect x="0" y="558" width="1600" height="242"/></clipPath>
+      <image href="${paint}" x="0" y="0" width="1600" height="800" preserveAspectRatio="none" clip-path="url(#counterclip)"/>
+      <rect x="0" y="590" width="1600" height="5" fill="#000" opacity=".18"/>` : `
       <rect x="0" y="560" width="1600" height="30" fill="url(#marble)"/>
       <path d="M0,572 C200,566 260,580 420,574 S760,566 900,576 S1300,570 1600,574" stroke="#CFC8BA" stroke-width="1.5" fill="none" opacity=".8"/>
       <rect x="0" y="590" width="1600" height="150" fill="${C.teak}"/>
       ${Array.from({ length: 8 }, (_, i) => `<rect x="${i * 200 + 18}" y="608" width="164" height="114" rx="6" fill="none" stroke="${C.teakDark}" stroke-width="5"/>`).join("")}
       <rect x="0" y="590" width="1600" height="6" fill="#000" opacity=".25"/>
       <rect x="0" y="740" width="1600" height="60" fill="url(#checker)"/>
-      <rect x="0" y="752" width="1600" height="7" rx="3" fill="${C.gold}"/>
+      <rect x="0" y="752" width="1600" height="7" rx="3" fill="${C.gold}"/>`}
 
       <!-- a stack of books on the counter: opens the reading corner -->
       <g class="hot" data-act="books" transform="translate(12,0)">

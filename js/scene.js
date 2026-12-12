@@ -277,7 +277,7 @@
     if (HANDED.includes(it.art)) return "serve";
     return null;
   }
-  const PLATE_TOP = [802, 514];                 // where the plate sits in the plate pose
+  const PLATE_TOP = [802, 512];                 // where the plate sits in the plate pose
 
   /* He takes the marker from his pocket and writes the name on the cup. A comic
      close-up shows the letters landing one by one, in step with his pen. */
@@ -332,14 +332,14 @@
         let tag = null;
         if (give === "jar") {                   // the jar in his hands wears this jar's own label
           tag = document.createElementNS(NS, "g");
-          tag.innerHTML = `<rect x="${bx - 31}" y="494" width="66" height="42" rx="4" fill="${it.jarColor || "#B5452E"}" stroke="#2A1A12" stroke-width="2.6"/>
-            <path d="M${bx - 18},508 h40 M${bx - 10},520 h24" stroke="#FBF7EE" stroke-opacity=".85" stroke-width="3" stroke-linecap="round"/>`;
+          tag.innerHTML = `<rect x="${bx - 29}" y="480" width="63" height="43" rx="4" fill="${it.jarColor || "#B5452E"}" stroke="#2A1A12" stroke-width="2.6"/>
+            <path d="M${bx - 18},494 h40 M${bx - 10},506 h24" stroke="#FBF7EE" stroke-opacity=".85" stroke-width="3" stroke-linecap="round"/>`;
           barista.after(tag);                   // just in front of him, still behind the counter
         }
         if ((give === "book" && it.platform) || give === "frame") { // what he holds wears its own cover or certificate
           const first = barista.querySelector(".pose"), art = give === "book" ? A.bookCover(it) : A.certArt(it);
           tag = document.createElementNS(NS, "g");
-          tag.innerHTML = `<svg x="-52" y="451" width="108" height="126" viewBox="${give === "book" ? "0 0 120 170" : "0 0 100 120"}" preserveAspectRatio="none">${art.replace(/^<svg[^>]*>|<\/svg>\s*$/g, "")}</svg>`;
+          tag.innerHTML = `<svg x="-50" y="434" width="106" height="135" viewBox="${give === "book" ? "0 0 120 170" : "0 0 100 120"}" preserveAspectRatio="none">${art.replace(/^<svg[^>]*>|<\/svg>\s*$/g, "")}</svg>`;
           first.parentNode.insertBefore(tag, first); // behind his fingers
         }
         await wait(1300);
