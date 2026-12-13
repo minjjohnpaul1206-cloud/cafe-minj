@@ -59,15 +59,16 @@
         + btn("Bring the bill", "And get in touch", "bill") + btn("Back to the menu", "", "greet");
     },
     name: () => `<form class="name-form" id="name-form">
-        <label for="name-input">Name for the cup <span class="optional">(any name will do, it just goes on the cup)</span></label>
+        <label for="name-input">${state.forOther ? `Who is this one for? <span class="optional">(the stamp still goes on ${esc(cardOwner())})</span>`
+          : `Name for the cup <span class="optional">(any name will do, it just goes on the cup)</span>`}</label>
         <input id="name-input" maxlength="20" autocomplete="given-name" placeholder="Your first name">
         <div class="name-btns">
           <button type="submit" class="choice primary cup-pick" value="here">${cupPic("espresso")}<span><b>For here</b><small>In a proper cup</small></span></button>
           <button type="submit" class="choice cup-pick" value="togo">${cupPic("togo")}<span><b>To go</b><small>Paper cup, name on it</small></span></button>
-          ${state.pending ? btn("Something else", "Back to the menu", "greet") : btn("Skip", "", "skipname")}
+          ${state.pending ? btn("Something else", "Back to the menu", "greet") : btn(state.renaming ? "Keep my name" : "Skip", "", "skipname")}
         </div></form>`,
     cup: () => `<p class="who">This one is for <b>${esc(state.name)}</b>
-        <button type="button" class="who-change" data-act="othername">Another name</button></p>`
+        <button type="button" class="who-change" data-act="othername">For someone else?</button></p>`
       + `<button type="button" class="choice primary cup-pick" data-act="cup:here">${cupPic("espresso")}<span><b>For here</b><small>In a proper cup</small></span></button>
          <button type="button" class="choice cup-pick" data-act="cup:togo">${cupPic("togo")}<span><b>To go</b><small>Paper cup, name on it</small></span></button>`
       + btn("Something else", "Back to the menu", "greet"),
@@ -83,6 +84,9 @@
     certserved: () => (lastCert?.url ? `<a class="choice primary" href="${esc(lastCert.url)}" target="_blank" rel="noopener"><b>See it on LinkedIn</b><small>The certificate post</small></a>` : "")
       + btn("Another frame", "", "certs") + btn("Back to the menu", "", "greet"),
     bookserved: () => btn("Open the book", "", "openbook", "primary") + btn("Another book", "", "books") + btn("Back to the menu", "", "greet"),
+    cardq: () => btn(`Same card, new name`, `Keep ${state.stamps.length} of ${D.items.length} stamps, now as ${state.pendingName}`, "card:move", "primary")
+      + btn(`Fresh card for ${state.pendingName}`, `${state.holder}'s card is kept safe`, "card:fresh")
+      + btn("Never mind", `Stay as ${state.holder}`, "card:keep"),
     working: () => `<p class="working">Making your order… keep your eyes on the counter.</p>${btn("Skip the show", "Serve it right away", "skip")}`,
     back: () => btn("Show me the menu", "", "greet", "primary"),
   };
@@ -91,14 +95,35 @@
     $("#hint").hidden = name !== "greet" || state.stamps.length > 0; // first-visit tip, only at the start
   }
 
+  /* ---------- the loyalty card belongs to the person paying, not to the name on a cup ---------- */
+  const cardOwner = () => state.holder ? `${state.holder}'s card` : "your card";
+  const cardLine = () => `${state.stamps.length} of ${D.items.length}`;
+  const lc = n => (n || "").toLowerCase();
+  function saveCard() { store.set("stamps", state.stamps); store.set("holder", state.holder); }
+  function parkCard() {                         // keep the current card safe in the drawer
+    if (!state.holder || !state.stamps.length) return;
+    const cards = store.get("cards", {}); cards[lc(state.holder)] = { name: state.holder, stamps: state.stamps }; store.set("cards", cards);
+  }
+  function becomes(n) { state.name = n; store.set("name", n); }
+  function cardChoice(which) {
+    const n = state.pendingName; state.pendingName = null;
+    if (which === "fresh") { parkCard(); state.stamps = []; state.holder = n; }
+    else if (which === "move") state.holder = n;
+    if (which !== "keep") becomes(n); else becomes(state.holder);
+    saveCard(); updateStamps(); step("greet");
+    say(which === "fresh" ? `A brand-new card for ${n}, not a single stamp yet. Every chapter you open fills one. What can I get you?`
+      : which === "move" ? `Done: the card now says ${n}, and every stamp came along. ${cardLine()}. What can I get you?`
+      : `${state.holder} it stays. What can I get you?`);
+  }
+
   /* ---------- conversation ---------- */
   function greet(first) {
-    state.pending = null; state.pendingBill = false;
+    state.pending = null; state.pendingBill = false; state.forOther = false; state.renaming = false; state.cupFor = null;
     step("greet");
     const h = new Date().getHours(), hi = h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening";
     if (!first) return say("What else can I tempt you with?");
-    if (state.returning && state.name)
-      return say(`${hi}, ${state.name}. Back again? I had a feeling you would be. Your loyalty card stands at ${state.stamps.length} of ${D.items.length}. What shall I make appear today?`);
+    if (state.returning && (state.holder || state.name))
+      return say(`${hi}, ${state.holder || state.name}. Back again? I had a feeling you would be. Your loyalty card stands at ${cardLine()}. What shall I make appear today?`);
     return say(`${hi}, and welcome. You've wandered into Café Minj, my resume dressed up as a café. I'm ${P.firstName}: born on the Andaman Islands, barista by night, management trainee in sales and marketing by day. Everything on the menu is a chapter of my work, and all of it is on the house. Choose well.`);
   }
   function openShelf(id) {
@@ -175,12 +200,43 @@
     setTimeout(() => $("#name-input")?.focus({ preventScroll: true }), reduce ? 0 : 400);
   }
   function setName(raw, togo) {
-    const n = (raw || "").trim().split(/\s+/)[0].replace(/[^\p{L}'-]/gu, "").slice(0, 14);
+    const n0 = (raw || "").trim().split(/\s+/)[0].replace(/[^\p{L}'-]/gu, "").slice(0, 14);
+    const n = n0 ? n0[0].toUpperCase() + n0.slice(1) : "";
+
+    /* a cup for a friend: their name on the cup, the stamp on the payer's card */
+    if (state.forOther) {
+      if (!n) { say("Who's the lucky one? A first name is enough."); return $("#name-input")?.focus({ preventScroll: true }); }
+      state.forOther = false; state.cupFor = n; state.togo = !!togo; store.set("togo", state.togo);
+      const id = state.pending; state.pending = null;
+      return order(id, true);
+    }
+
+    /* changing your own name: same card, a fresh one, or an old card found again */
+    if (state.renaming) {
+      state.renaming = false;
+      if (!n || lc(n) === lc(state.holder)) { becomes(state.holder || n); step("greet"); return say(`${state.name || "No name"} it stays. What can I get you?`); }
+      const cards = store.get("cards", {}), found = cards[lc(n)];
+      if (found) {
+        parkCard();                             // put the current card away first
+        const left = store.get("cards", {}); delete left[lc(n)]; store.set("cards", left);
+        state.stamps = found.stamps.filter(item); state.holder = found.name; becomes(found.name); saveCard(); updateStamps(); step("greet");
+        Cafe.scene.react("tada", 2200);
+        return say(`Ah, ${found.name}! Found your card. ${cardLine()}. Welcome back. What can I get you?`);
+      }
+      if (state.holder && state.stamps.length) {
+        state.pendingName = n; step("cardq"); Cafe.scene.react("think", 2200);
+        return say(`${n}, noted. And the loyalty card: shall I move ${state.holder}'s card over to ${n}, or start a fresh card for ${n}?`);
+      }
+      state.holder = n; becomes(n); saveCard(); updateStamps(); step("greet");
+      return say(`${n} it is. What can I get you?`);
+    }
+
     if (!n && state.pending && item(state.pending).station === "machine") { // a coffee never goes out without a name
       say("A cup needs a name. Any name will do, I won't check your ID.");
       return $("#name-input")?.focus({ preventScroll: true });
     }
-    state.name = n ? n[0].toUpperCase() + n.slice(1) : "";
+    state.name = n;
+    if (n && !state.holder) { state.holder = n; saveCard(); updateStamps(); } // the first name given is the card's
     const forBill = state.pendingBill; state.pendingBill = false;
     if (!forBill) state.togo = !!togo;          // the bill form doesn't ask here / to go
     store.set("name", state.name); store.set("togo", state.togo);
@@ -196,9 +252,9 @@
     say(state.name ? `${state.name} it is. What can I get you?` : "No name, no problem. What can I get you?");
   }
   function rename() {
-    state.name = null; state.returning = false; store.set("name", null);
+    state.name = null; state.returning = false; state.renaming = true; state.forOther = false;
     state.pending = null; step("name");         // ask straight away, no order needed
-    say("A new name? I admire that. What shall I write on the cup, and is it for here or to go?");
+    say(state.stamps.length ? "A new name? I admire that. What shall I call you? Then we'll sort out your loyalty card." : "A new name? I admire that. What shall I write on the cup, and is it for here or to go?");
     setTimeout(() => $("#name-input")?.focus({ preventScroll: true }), reduce ? 0 : 400);
   }
   /* every coffee: proper cup or paper cup? (the name is already known) */
@@ -206,13 +262,13 @@
     state.pending = id; step("cup");
     scrollToEl(".stage", true);
     Cafe.scene.react("think", 2200);
-    say(`One ${short(item(id))}. Shall I put it under ${state.name}, or another name? And is it for here or to go?`);
+    say(`One ${short(item(id))}. Shall I put it under ${state.name}, or is it for someone else? And is it for here or to go?`);
   }
   function otherName() {                        // same order, a different name on the cup
     const id = state.pending;
     if (!id) return rename();
-    state.pending = id; step("name");
-    say("Another name it is. Who is this one for, and is it for here or to go?");
+    state.pending = id; state.forOther = true; step("name");
+    say(`Buying for a friend? Lovely. Who is this one for, and is it for here or to go? The stamp still goes on ${cardOwner()}.`);
     setTimeout(() => $("#name-input")?.focus({ preventScroll: true }), reduce ? 0 : 400);
   }
   function pickCup(where) {
@@ -241,32 +297,35 @@
     const it = item(id);
     if (it.station === "machine" && !state.name) return askName(id); // a coffee always has a name on the cup
     if (it.station === "machine" && !cupChosen) return askCup(id);   // and every coffee gets the cup question
+    const nm = state.cupFor || state.name, friend = state.cupFor;
     state.busy = true; state.shelf = it.shelf; step("working");
     if (scrollToEl(".stage", true)) await wait(550);
-    say(`One ${short(it)}${state.name ? " for " + state.name : ""}. Watch closely.`);
+    say(`One ${short(it)}${nm ? " for " + nm : ""}. Watch closely.`);
 
     /* what goes on the cup is decided before he writes it (the first cup gets it a little wrong) */
     let wrong = null;
-    const named = usesCup(it) && state.name;
+    const named = usesCup(it) && nm;
     if (named) {
-      wrong = !state.wroteOnce && state.name.length >= 3 ? misspell(state.name) : null;
+      wrong = !state.wroteOnce && nm.length >= 3 ? misspell(nm) : null;
       state.wroteOnce = true;
     }
-    state.cupText = named ? wrong || state.name : "";
+    state.cupText = named ? wrong || nm : "";
     const el = await Cafe.scene.serve(it);
-    if (named) el.querySelector(".cup-name-slot").innerHTML = A.cupName(state.name, wrong);
+    if (named) el.querySelector(".cup-name-slot").innerHTML = A.cupName(nm, wrong);
 
     if (!state.tray.includes(id)) state.tray.push(id);
     const newStamp = !state.stamps.includes(id);
-    if (newStamp) { state.stamps.push(id); store.set("stamps", state.stamps); }
+    if (newStamp) { state.stamps.push(id); saveCard(); }
     updateStamps();
-    renderStory(it, wrong);
+    renderStory(it, wrong, nm);
 
-    if (state.name) {
-      await say(wrong ? `${wrong}! …a small trick of the pen. ${state.name}, of course. One ${short(it)}, at the pick-up counter.`
-                      : `${state.name}! One ${short(it)}, at the pick-up counter.`);
-      await wait(1300);
+    if (nm) {
+      const stampNote = friend ? (newStamp ? ` And I've stamped ${state.holder ? state.holder + "'s" : "your"} card: ${cardLine()}.` : ` (${state.holder || "Your"} card already has this one.)`) : "";
+      await say((wrong ? `${wrong}! …a small trick of the pen. ${nm}, of course. One ${short(it)}, at the pick-up counter.`
+                       : `${nm}! One ${short(it)}, at the pick-up counter.`) + stampNote);
+      await wait(friend ? 2200 : 1300);
     }
+    state.cupFor = null;
     const full = newStamp && state.stamps.length === D.items.length;
     await say(full ? `${it.line} And with that, your loyalty card is full: every chapter, my whole career so far. The prize is a real coffee with me, no tricks. Shall I bring the bill?` : it.line);
     step("served");
@@ -278,11 +337,11 @@
   }
 
   /* ---------- the story card under the counter ---------- */
-  function renderStory(it, wrong) {
+  function renderStory(it, wrong, nm = state.name) {
     const facts = [["Role", it.role], ["Where", it.org], ["When", it.period], ["Based in", it.place]]
       .filter(([, v]) => v).map(([k, v]) => `<dt>${k}</dt><dd>${esc(v)}</dd>`).join("");
-    const art = usesCup(it) && state.name
-      ? `<svg viewBox="0 0 120 120" aria-hidden="true">${A.item("togo", it).replace('<g class="cup-name-slot"></g>', A.cupName(state.name, wrong))}</svg>`
+    const art = usesCup(it) && nm
+      ? `<svg viewBox="0 0 120 120" aria-hidden="true">${A.item("togo", it).replace('<g class="cup-name-slot"></g>', A.cupName(nm, wrong))}</svg>`
       : A.itemSVG(it.art, it);
     const box = $("#served");
     box.hidden = false;
@@ -329,6 +388,7 @@
     $$(".board-item").forEach(b => b.classList.toggle("had", state.stamps.includes(b.dataset.act.slice(5))));
     $("#stamps").innerHTML = D.items.map((_, i) => `<span class="stamp-dot${i < n ? " on" : ""}"></span>`).join("");
     $("#stamp-count").textContent = n === total ? "Card full: coffee with John Paul unlocked" : `${n} of ${total} stamps`;
+    $(".loyalty-label").textContent = state.holder ? `${state.holder}'s loyalty card` : "Loyalty card";
   }
 
   choicesEl.addEventListener("submit", e => {
@@ -337,5 +397,5 @@
   });
 
   const skip = () => { speed.k = 0.08; };       // fast-forward the making of this order
-  Cafe.counter = { bill, pickCup, otherName, skip, greet, openShelf, wifi, rules, surprise, order, setName, rename, updateStamps, openBooks, serveBook, reopenBook, openCerts, serveCert };
+  Cafe.counter = { cardChoice, bill, pickCup, otherName, skip, greet, openShelf, wifi, rules, surprise, order, setName, rename, updateStamps, openBooks, serveBook, reopenBook, openCerts, serveCert };
 })();

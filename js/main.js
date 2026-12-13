@@ -102,6 +102,7 @@
     jar: i => counter.order(D.items.find(it => it.jarIndex === +i).id),
     guide: () => Cafe.guide.start(),
     cup: counter.pickCup, othername: counter.otherName,
+    card: counter.cardChoice,
     bill: counter.bill, "close-bill": pages.closeBill, print: () => print(),
     cv: () => (location.hash = "cv"),
     story: () => scrollToEl("#served"), counter: () => scrollToEl(".stage"),
