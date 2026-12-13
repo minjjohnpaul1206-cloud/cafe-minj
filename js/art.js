@@ -299,7 +299,7 @@ window.ART = (function () {
     write5: [-196,  199,  399,  416],
   };
   /* how much taller each Christmas frame is (the Santa cap), as a share of the normal frame's height */
-  const XMAS_CAP = {"bill": 0.116, "blink": 0.125, "book": 0.1146, "brew": 0.1187, "cloche": 0.1061, "crossed": 0.1184, "espresso": 0.1156, "frame": 0.1146, "hands": 0.1171, "idle": 0.1267, "jar": 0.1144, "laugh": 0.1192, "phone": 0.1188, "plate": 0.1146, "point": 0.1213, "reach": 0.0028, "serve": 0.117, "shrug": 0.1207, "tada": 0.1188, "talk1": 0.1267, "talk2": 0.125, "think": 0.1231, "thumbs": 0.1205, "togo": 0.117, "tongs1": 0.1201, "tongs2": 0.1163, "tongs3": 0.1023, "walk": 0.1158, "wave1": 0.1219, "wave2": 0.1221, "wave3": 0.1176, "write": 0.116, "write1": 0.116, "write2": 0.116, "write3": 0.116, "write4": 0.116, "write5": 0.113};
+  const XMAS_CAP = {"bill": 0.116, "blink": 0.125, "book": 0.1146, "brew": 0.1221, "cloche": 0.1061, "crossed": 0.1184, "espresso": 0.1173, "frame": 0.1146, "hands": 0.1171, "idle": 0.1267, "jar": 0.1144, "laugh": 0.1192, "phone": 0.1188, "plate": 0.1146, "point": 0.1213, "reach": 0.0028, "serve": 0.117, "shrug": 0.1191, "tada": 0.1188, "talk1": 0.1267, "talk2": 0.125, "think": 0.1231, "thumbs": 0.1205, "togo": 0.117, "tongs1": 0.1201, "tongs2": 0.1163, "tongs3": 0.1052, "walk": 0.1158, "wave1": 0.1219, "wave2": 0.1221, "wave3": 0.1176, "write": 0.116, "write1": 0.116, "write2": 0.116, "write3": 0.116, "write4": 0.116, "write5": 0.113};
   function barista(initials = "JPM", img = null, poses = null) {
     /* the illustration version: picture poses that walk, lean, reach and serve */
     if (img) {
