@@ -161,7 +161,7 @@
         <h3 id="wt-${esc(w.id)}">${esc(w.title)}</h3>
         <p class="flight-org">${esc(w.org)}<br><span>${esc(w.role)} · ${esc(w.period)}</span></p>
         <p class="flight-teaser">${esc(w.teaser)}</p>
-        <p class="flight-outcome"><b>Outcome.</b> ${esc(w.outcome)}</p>
+        <p class="flight-outcome"><b>${esc(w.outcomeLabel || "Outcome")}.</b> ${esc(w.outcome)}</p>
         <details class="flight-more" data-story="${esc(w.id)}">
           <summary>Read the full story</summary>
           ${block("The challenge", w.challenge)}${block("My part", w.responsibility)}${block("My approach", w.approach)}
@@ -199,7 +199,7 @@
         </div>
       </section>
       <section class="flight" aria-labelledby="flight-title">
-        <h2 id="flight-title">The tasting flight <span>three stories, one cup each</span></h2>
+        <h2 id="flight-title">The tasting flight <span>four stories, one cup each</span></h2>
         <div class="flight-row">${W.map(cup).join("")}</div>
       </section>
       <section class="work-card proof" aria-labelledby="proof-title">
