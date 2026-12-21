@@ -16,18 +16,18 @@ window.CAFE = {
     website: "johnpaulminj.com",
     /* The CV page: a keyword headline and a short summary, written for
        sales and marketing roles in any industry. */
-    headline: "Business Development | Strategy & Project Management | Go-to-Market | Market Research | B2B Sales",
+    headline: "Business Development | Account Management | Strategy | Go-to-Market | Market Research | B2B Sales",
     /* One line on the street and the Express Counter: what I do, for whom */
-    pitch: "I pitch Eckstein's India services to European industrial clients, and project-manage a German manufacturer's expansion into India.",
+    pitch: "I pitch Eckstein's India services to European industrial clients, and manage the account of a German manufacturer expanding into India.",
     /* "Right now" on the Express Counter: the current job in three lines */
     now: [
-      "Project management: the central point of contact for a German industrial machinery manufacturer's India expansion, coordinating sales and marketing, supply chain and manufacturing, engineering and business setup.",
+      "Account management: the central point of contact for a German industrial machinery manufacturer's India expansion, coordinating sales and marketing, supply chain and manufacturing, engineering and business setup.",
       "Business development: pitch Eckstein's services to European industrial clients, covering India market discovery, supply chain and manufacturing, and engineering through the Build-Operate-Transfer (BOT) model.",
       "Market research: run India market discovery and market studies for clients: market size, competitors, target customers and how they operate.",
     ],
     /* Roles I'm aiming for: shown on the Express Counter, never with a salary */
     lookingFor: ["Founder's Office", "Business Strategy", "Business Development", "Management Consulting", "Strategic Project Management", "Business Operations", "Growth Strategy", "Product Marketing"],
-    summary: "Business development and client project management at Eckstein Engineering Business Solutions: pitching Eckstein's India services to European industrial clients, and project-managing a German industrial machinery manufacturer's India expansion across sales, supply chain and manufacturing, engineering and business setup. MBA, IIM Jammu (2026); B.Tech in Electronics and Communication Engineering, NIT Puducherry (2024). Earlier, closed 14 of 60 qualified prospects (23%) in a six-week sales project, and led the marketing strategy for a farm-stay turnaround in which revenue doubled within a month. An engineering background lets me work comfortably between commercial and technical teams.",
+    summary: "Business development and account management at Eckstein Engineering Business Solutions: pitching Eckstein's India services to European industrial clients, and managing the account of a German industrial machinery manufacturer expanding into India, across sales, supply chain and manufacturing, engineering and business setup. MBA, IIM Jammu (2026); B.Tech in Electronics and Communication Engineering, NIT Puducherry (2024). Earlier, closed 14 of 60 qualified prospects (23%) in a six-week sales project, and led the marketing strategy for a farm-stay turnaround in which revenue doubled within a month. An engineering background lets me work comfortably between commercial and technical teams.",
     email: "hello@johnpaulminj.com",
     phone: "+91 99332 24856",
     phoneHref: "tel:+919933224856",
@@ -85,12 +85,12 @@ window.CAFE = {
     {
       id: "india-expansion", image: "assets/work/india-expansion.webp", cup: "Cold Brew", chapter: "eckstein-espresso",
       title: "Coordinating a German manufacturer's move into India",
-      org: "Eckstein Engineering Business Solutions", role: "Project Manager on a client engagement", period: "Ongoing",
+      org: "Eckstein Engineering Business Solutions", role: "Account Manager", period: "Ongoing",
       teaser: "The central point of contact between a German industrial machinery manufacturer and Eckstein's teams for its India expansion: sales, supply chain and manufacturing, engineering and business setup.",
       outcomeLabel: "Where it stands",
       outcome: "Ongoing. My job is to give the client one point of contact, and to give leadership on both sides one view of progress, risks and pending decisions.",
       challenge: "A German industrial machinery manufacturer is building its presence in India: a local sales operation, locally manufactured equipment, a local engineering team and its own Indian company. That means many teams across two countries, and almost every workstream depends on another.",
-      responsibility: "Project manager, and the client's central point of contact at Eckstein. I coordinate the work; technical and commercial decisions stay with the functional experts and the client's leadership.",
+      responsibility: "Account manager, and the client's central point of contact at Eckstein. I coordinate the work; technical and commercial decisions stay with the functional experts and the client's leadership.",
       approach: "Break a big ambition into work packages, each with an owner, a milestone and a next step, and keep the dependencies between them visible every week.",
       actions: [
         "Turn strategy discussions into work packages, milestones, owners and timelines across three workstreams: sales and marketing, supply chain and manufacturing, and engineering support.",
@@ -102,7 +102,7 @@ window.CAFE = {
         "Prepare management updates, roadmaps, action trackers and decision papers for senior stakeholders in Germany and India.",
       ],
       note: "The client, its products, suppliers and timelines stay confidential. Nothing here is a finished result: the engagement is ongoing.",
-      skills: ["Project management", "Stakeholder management", "Manufacturing localisation", "Go-to-market", "Project governance"],
+      skills: ["Account management", "Stakeholder management", "Cross-functional coordination", "Manufacturing localisation", "Go-to-market"],
     },
     {
       id: "market-entry", image: "assets/work/market-entry.webp", cup: "Espresso", chapter: "eckstein-espresso",
@@ -160,7 +160,7 @@ window.CAFE = {
   ],
   /* the short list under the case studies */
   achievements: [
-    "Project manager and central point of contact for a German industrial machinery manufacturer's India expansion, across sales, supply chain and manufacturing, engineering and business setup (ongoing).",
+    "Account manager and central point of contact for a German industrial machinery manufacturer's India expansion, across sales, supply chain and manufacturing, engineering and business setup (ongoing).",
     "Closed 14 of 60 qualified prospects (about 23%) in a six-week sales project.",
     "Led the marketing strategy for a farm-stay turnaround in which revenue doubled within a month.",
     "Secured introductory meetings with owner-managers and senior decision-makers at German Mittelstand machine builders through targeted cold outreach.",
@@ -197,7 +197,7 @@ window.CAFE = {
       period: "Apr 2026 – Present", place: "Pune, India",
       line: "A concentrated shot of German–Indian market entry: pitched, planned and kept on schedule.",
       notes: [
-        "Project manager for a German industrial machinery manufacturer's India expansion: the client's central point of contact, coordinating sales and marketing, supply chain and manufacturing, engineering and business setup (ongoing).",
+        "Account manager for a German industrial machinery manufacturer's India expansion: the client's central point of contact, coordinating sales and marketing, supply chain and manufacturing, engineering and business setup (ongoing).",
         "Turn strategy discussions into work packages, milestones and owners; run weekly reviews and flag risks, pending decisions and resource needs to leadership.",
         "Pitch Eckstein's services to European clients: India market discovery and studies, supply chain and manufacturing, and engineering and automation through the Build-Operate-Transfer (BOT) model.",
         "Generate leads through company-specific cold email and cold-calling campaigns to German Mittelstand machine builders, securing introductory meetings with owner-managers and senior decision-makers.",
@@ -205,7 +205,7 @@ window.CAFE = {
         "Built the corporate pitch deck, maintain the account research database in Excel, and prototyped a B2B sales CRM with its 10-page requirements document.",
       ],
       cvNotes: [
-        "Project Manager for a German industrial machinery manufacturer's India expansion (ongoing): central point of contact between the client and Eckstein's teams across sales and marketing, supply chain and manufacturing, engineering and business setup.",
+        "Account Manager for a German industrial machinery manufacturer's India expansion (ongoing): central point of contact between the client and Eckstein's teams across sales and marketing, supply chain and manufacturing, engineering and business setup.",
         "Structure the engagement into work packages, milestones, owners and timelines; run weekly reviews, flag risks, pending decisions and resource needs to leadership, and prepare management updates and decision documents for stakeholders in Germany and India.",
         "Coordinate manufacturing localisation: supplier identification and evaluation, technical assessments, RFQ preparation, cost-estimation inputs and supplier qualification; join supplier visits with client representatives.",
         "Coordinate the client's go-to-market set-up (market mapping, customer segmentation, target-account prioritisation, local sales operation) and German–Indian engineering knowledge transfer; liaise with legal and incorporation advisors on the Indian entity.",
@@ -214,7 +214,7 @@ window.CAFE = {
         "Run India market discovery and market studies for clients, including mapping the production and packaging practices of Indian food manufacturers for a German packaging automation client.",
         "Built the corporate pitch deck, maintain the account research database in Excel, and prototyped a B2B sales CRM with its 10-page Business Requirements Document.",
       ],
-      tags: ["Project management", "B2B sales", "Pitching", "Market entry", "Localisation"],
+      tags: ["Account management", "B2B sales", "Pitching", "Market entry", "Localisation"],
     },
 
     {
@@ -313,7 +313,7 @@ window.CAFE = {
       tags: ["B2B", "Pipeline", "Pitching"],
     },
     {
-      id: "strategy-beans", cvTitle: "Strategy, market research and project management", shelf: "bean-shelf", station: "shelf", art: "jar", jarColor: "#2F5D8A", jarIndex: 1,
+      id: "strategy-beans", cvTitle: "Market research and strategy", shelf: "bean-shelf", station: "shelf", art: "jar", jarColor: "#2F5D8A", jarIndex: 1,
       name: "Market & Strategy Beans",
       kind: "Slow-roasted, pairs well with whiteboards",
       role: "Core skill",
@@ -322,12 +322,12 @@ window.CAFE = {
         "Market-entry research, market sizing, competitive analysis.",
         "Account segmentation and customer segmentation.",
         "STP and SWOT analysis, go-to-market strategy.",
-        "Cross-functional project management, stakeholder management, work packages and milestone tracking.",
+        "Cross-functional coordination, stakeholder management, work packages and milestone tracking.",
       ],
       cvNotes: [
-        "Market-entry research, market sizing, competitive analysis, account segmentation, customer segmentation, STP analysis, SWOT analysis, go-to-market strategy, project management, stakeholder management, manufacturing localisation.",
+        "Market-entry research, market sizing, competitive analysis, account segmentation, customer segmentation, STP analysis, SWOT analysis, go-to-market strategy, cross-functional coordination, stakeholder management, manufacturing localisation.",
       ],
-      tags: ["Market sizing", "GTM", "Project management"],
+      tags: ["Market sizing", "GTM", "Stakeholders"],
     },
     {
       id: "marketing-beans", cvTitle: "Marketing", shelf: "bean-shelf", station: "shelf", art: "jar", jarColor: "#C98A1B", jarIndex: 2,
