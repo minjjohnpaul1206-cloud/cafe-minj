@@ -62,6 +62,7 @@
 
   function start() {
     if (state.view !== "inside" || state.busy) return;
+    Cafe.track("start_tour");
     root.hidden = false;
     show(0);
     root.querySelector('[data-guide="next"]').focus({ preventScroll: true });

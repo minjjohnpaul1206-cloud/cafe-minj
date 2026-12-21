@@ -8,6 +8,7 @@
 
   /* ---------- the bill ---------- */
   function openBill() {
+    Cafe.track("open_bill");
     const now = new Date();
     const when = now.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }) + ", "
       + now.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" });
@@ -61,6 +62,7 @@
     if (!note.name || !note.message || !/^\S+@\S+\.\S+$/.test(note.email))
       return (status.textContent = "Add your name, a valid email and a note, then send again.");
     const ordered = state.tray.map(id => item(id).name).join(", ");
+    Cafe.track("contact_click", { method: "note", place: "bill" });
     const served = msg => (status.innerHTML = `<span class="stamp">SERVED</span>${msg}`);
 
     if (!D.formEndpoint) {

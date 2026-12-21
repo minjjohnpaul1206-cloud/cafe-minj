@@ -51,5 +51,6 @@ window.Cafe = (() => {
     return true;
   }
 
-  return { D, P: D.person, A: window.ART, $, $$, esc, reduce, speed, wait, store, item, shelf, shelfItems, short, state, usesCup, scrollToEl };
+  const track = (name, params) => (window.cafeTrack || (() => {}))(name, params);
+  return { track, D, P: D.person, A: window.ART, $, $$, esc, reduce, speed, wait, store, item, shelf, shelfItems, short, state, usesCup, scrollToEl };
 })();

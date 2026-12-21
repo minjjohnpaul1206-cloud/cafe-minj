@@ -134,6 +134,7 @@
     say(`${s.label}. ${s.blurb} Go on, pick one. I promise nothing explodes.`);
   }
   function wifi() {
+    Cafe.track("ask_wifi");
     step("back");
     Cafe.scene.react("laugh", 3200);
     say(`The password is "breweddaily". But you didn't come all this way for the wifi. Nobody ever does. Shall I show you the menu?`);
@@ -150,6 +151,7 @@
   async function serveBook(i) {
     if (state.busy) return;
     const b = D.writing[+i];
+    Cafe.track("open_book", { title: b.title });
     if (!b) return;
     state.busy = true; step("working");
     if (scrollToEl(".stage", true)) await wait(550);
@@ -174,6 +176,7 @@
   async function serveCert(i) {
     if (state.busy) return;
     const c = (D.learning || [])[+i];
+    Cafe.track("open_certificate", { title: c?.title });
     if (!c) return;
     state.busy = true; step("working");
     if (scrollToEl(".stage", true)) await wait(550);
@@ -316,6 +319,7 @@
     if (!state.tray.includes(id)) state.tray.push(id);
     const newStamp = !state.stamps.includes(id);
     if (newStamp) { state.stamps.push(id); saveCard(); }
+    Cafe.track("order_chapter", { item_name: it.name, shelf: shelf(it.shelf).label, first_time: newStamp ? "yes" : "no" });
     updateStamps();
     renderStory(it, wrong, nm);
 
@@ -327,6 +331,7 @@
     }
     state.cupFor = null;
     const full = newStamp && state.stamps.length === D.items.length;
+    if (full) Cafe.track("loyalty_card_full");
     await say(full ? `${it.line} And with that, your loyalty card is full: every chapter, my whole career so far. The prize is a real coffee with me, no tricks. Shall I bring the bill?` : it.line);
     step("served");
     state.busy = false;

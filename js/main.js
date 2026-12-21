@@ -59,6 +59,8 @@
     Object.entries(views).forEach(([k, el]) => (el.hidden = k !== v));
     scrollTo(0, 0);
     document.title = v === "cv" ? `${P.name} | Resume` : `${P.name} | Sales and Marketing Portfolio`;
+    if (v === "inside") Cafe.track("walk_in", { from: from || "direct link" });
+    if (v === "cv") Cafe.track("view_cv", { from: from || "direct link" });
     if (v === "street") resetStreet();
     if (v === "inside") {
       if (!reduce) views.inside.animate([{ opacity: 0, filter: "brightness(1.6)" }, { opacity: 1, filter: "none" }], { duration: 700, easing: "ease-out" });
@@ -103,7 +105,7 @@
     guide: () => Cafe.guide.start(),
     cup: counter.pickCup, othername: counter.otherName,
     card: counter.cardChoice,
-    bill: counter.bill, "close-bill": pages.closeBill, print: () => print(),
+    bill: counter.bill, "close-bill": pages.closeBill, print: () => { Cafe.track("print_cv"); print(); },
     cv: () => (location.hash = "cv"),
     story: () => scrollToEl("#served"), counter: () => scrollToEl(".stage"),
   };
