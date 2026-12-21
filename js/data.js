@@ -9,15 +9,25 @@ window.CAFE = {
   person: {
     name: "John Paul Minj",
     firstName: "John Paul",
-    role: "Management Trainee – Sales & Marketing",
+    role: "Business Development & Market Research",
     employer: "Eckstein Engineering Business Solutions",
     degree: "MBA, IIM Jammu (2026)",
     city: "Pune, India",
     website: "johnpaulminj.com",
     /* The CV page: a keyword headline and a short summary, written for
        sales and marketing roles in any industry. */
-    headline: "Sales and Marketing | Business Development | Account Management | Marketing Strategy | Market Research",
-    summary: "Management Trainee – Sales & Marketing at Eckstein Engineering Business Solutions, with an MBA from IIM Jammu and a B.Tech in Electronics and Communication Engineering from NIT Puducherry. Sales experience across the full cycle: lead generation, cold outreach, account management, client presentations to senior decision-makers and closing. Marketing experience in positioning, customer research and campaign strategy, with one campaign doubling revenue within a month. An engineering background helps in learning new products quickly and explaining them simply to customers.",
+    headline: "Business Development | Market Research | B2B Sales | Go-to-Market | Marketing Strategy",
+    /* One line on the street and the Express Counter: what I do, for whom */
+    pitch: "I help European machine builders explore the Indian market, identify the right customers and start meaningful business conversations.",
+    /* "Right now" on the Express Counter: the current job in three lines */
+    now: [
+      "Manage and grow European industrial accounts in Germany, Austria and Italy, from first outreach to meetings with owner-managers.",
+      "Research India market entry: market size, competitors, target segments and how customers actually operate.",
+      "Shape each pitch around the client's goals, and qualify out the ones that aren't a fit.",
+    ],
+    /* Roles I'm aiming for: shown on the Express Counter, never with a salary */
+    lookingFor: ["Business Development", "Enterprise Sales", "Product Marketing", "Go-to-Market Strategy", "Market Intelligence", "Founder's Office", "Growth & Marketing Strategy", "Sales & Marketing Operations"],
+    summary: "Business development and market research at Eckstein Engineering Business Solutions, helping European machine builders explore India: market research, account prioritisation, consultative outreach and pitches to owner-managers and senior decision-makers. MBA, IIM Jammu (2026); B.Tech in Electronics and Communication Engineering, NIT Puducherry (2024). Earlier, closed 14 of 60 qualified prospects (23%) in a six-week sales project, and led the marketing strategy for a farm-stay turnaround in which revenue doubled within a month. An engineering background makes technical products quick to learn and easy to explain to customers.",
     email: "hello@johnpaulminj.com",
     phone: "+91 99332 24856",
     phoneHref: "tel:+919933224856",
@@ -69,6 +79,72 @@ window.CAFE = {
      then paste its endpoint here, e.g. "https://formspree.io/f/abcdwxyz". */
   formEndpoint: "",
 
+  /* ---------- The Express Counter (#work): three case studies ----------
+     Each opens at johnpaulminj.com/#work/<id>. No client names, no confidential figures. */
+  work: [
+    {
+      id: "market-entry", cup: "Espresso", chapter: "eckstein-espresso",
+      title: "Helping European machine builders size up India",
+      org: "Eckstein Engineering Business Solutions", role: "Business Development & Market Research", period: "Apr 2026 – Present",
+      teaser: "Market research, account prioritisation and consultative outreach for European industrial companies exploring India.",
+      challenge: "European, mostly German, industrial companies are curious about India but cautious. Before they commit engineers or money, they need to know which customers exist, how Indian manufacturers actually work, and whether setting up here makes sense for them.",
+      responsibility: "Business development and market research for a portfolio of European accounts, from the first outreach to a recommendation.",
+      approach: "Start with the market, not the pitch: segment it, see how customers really operate, then shape the conversation around what each client needs, including saying so when the answer is no.",
+      actions: [
+        "Researched market size, competitors and target segments for India market-entry questions.",
+        "Mapped how Indian food manufacturers produce and pack, for a German packaging-automation client exploring India.",
+        "Ran company-specific cold email and calling campaigns to German Mittelstand machine builders and secured introductory meetings with owner-managers and senior decision-makers.",
+        "Prioritised accounts in Excel and maintained the account research database the sales team works from.",
+        "Matched each client's goals to Eckstein's Build-Operate-Transfer and Global Engineering Centre model, and qualified out the ones it didn't fit.",
+        "Coordinated between the commercial and engineering sides; built the corporate pitch deck; prototyped a sales CRM and wrote its 10-page requirements document.",
+      ],
+      outcome: "Clients get an evidence-based read on India and a clear recommendation on whether and how to go ahead; the team gets a prioritised account list to work from.",
+      note: "Client names and figures stay confidential.",
+      skills: ["Market intelligence", "Account prioritisation", "Consultative selling", "Cross-functional coordination", "Sales process"],
+    },
+    {
+      id: "gaudham", cup: "Latte", chapter: "periyar-latte",
+      title: "Turning past guests into the growth plan",
+      org: "Gaudham Farm Stay · Periyar Dairy Farm LLP", role: "Marketing Intern", period: "Apr – May 2025",
+      teaser: "Customer interviews, a sharper USP and a returning-guest offer for a farm stay's turnaround.",
+      challenge: "A farm stay needed a turnaround. Bookings had to grow, and the marketing didn't yet say clearly why someone should choose it over the alternatives.",
+      responsibility: "The marketing strategy. A design and content team produced and posted the content; an SEO specialist handled search.",
+      approach: "Ask the people who had already stayed, and build the message from their words.",
+      actions: [
+        "Phoned past guests to understand why they came, what they loved and what nearly put them off.",
+        "Turned their answers into the unique selling proposition and the positioning for Instagram and campaigns.",
+        "Pulled keywords from the guests' own words and worked with the SEO specialist to match them to what people search for.",
+        "Briefed the design and content team on themes and keywords, reviewed what performed and refined the plan.",
+        "Proposed a 10% returning-guest offer, agreed it with management and re-engaged past guests directly.",
+      ],
+      outcome: "Revenue doubled within one month of the turnaround: a team result, built on the offer, the new content and the direct outreach together.",
+      skills: ["Customer research", "Positioning & USP", "SEO keyword research", "Creative briefing", "Re-engagement"],
+    },
+    {
+      id: "edukon", cup: "Macchiato", chapter: "edukon-macchiato",
+      title: "Six weeks, sixty prospects, fourteen customers",
+      org: "Edukon Digital", role: "Sales & Marketing Intern (live project)", period: "Oct – Nov 2024",
+      teaser: "The full sales cycle for digital courses: 14 of 60 qualified prospects became paying customers.",
+      challenge: "Sell digital development courses to individual learners within a six-week live project.",
+      responsibility: "The full sales cycle for my own prospects, from first contact to payment.",
+      approach: "Qualify early, listen properly, and keep every conversation moving to a clear yes or no.",
+      actions: [
+        "Prospected and qualified leads to find people with a real need for the courses.",
+        "Explained the courses in terms of each learner's goals and handled their objections honestly.",
+        "Followed up consistently and closed the sale myself.",
+      ],
+      outcome: "14 of 60 qualified prospects became paying customers, a conversion rate of about 23%, and every assigned sales target was exceeded within the six weeks.",
+      skills: ["Prospecting", "Qualification", "Objection handling", "Closing", "Customer communication"],
+    },
+  ],
+  /* the short list under the case studies */
+  achievements: [
+    "Closed 14 of 60 qualified prospects (about 23%) in a six-week sales project.",
+    "Led the marketing strategy for a farm-stay turnaround in which revenue doubled within a month.",
+    "Secured introductory meetings with owner-managers and senior decision-makers at German Mittelstand machine builders through targeted cold outreach.",
+    "Built the corporate pitch deck for European machinery audiences and prototyped a sales CRM with its 10-page requirements document.",
+  ],
+
   /* ---------- The shelves (categories) ----------
      station = where the barista goes to make it:
      "machine" | "case" (pastry case) | "shelf" (jar shelf) | "under" (under the counter) */
@@ -95,7 +171,7 @@ window.CAFE = {
       name: "The Eckstein Espresso",
       kind: "Double shot, dark roast, no filler",
       org: "Eckstein Engineering Business Solutions Pvt. Ltd.",
-      role: "Management Trainee – Sales & Marketing",
+      role: "Business Development & Market Research",
       period: "Apr 2026 – Present", place: "Pune, India",
       line: "A concentrated shot of German–Indian market entry. Short, intense, and it lands.",
       notes: [

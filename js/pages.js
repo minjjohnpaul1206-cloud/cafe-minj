@@ -40,7 +40,8 @@
         <label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required>
         <label for="f-email">Your email</label><input id="f-email" name="email" type="email" autocomplete="email" required>
         <label for="f-msg">Your note</label><textarea id="f-msg" name="message" rows="3" placeholder="An opportunity, a question, a recipe" required></textarea>
-        <button class="btn btn-gold" type="submit">Send note</button>
+        <button class="btn btn-gold" type="submit">${D.formEndpoint ? "Send note" : "Open email draft"}</button>
+        ${D.formEndpoint ? "" : `<p class="muted c">This opens your email app with the note filled in. Press <b>Send</b> there to deliver it.</p>`}
         <p class="status" id="f-status" role="status"></p>
       </form>
       <div class="barcode" aria-hidden="true"></div>
@@ -68,7 +69,7 @@
     if (!D.formEndpoint) {
       const body = `${note.message}\n\n${ordered ? "Ordered at Café Minj: " + ordered + "\n" : ""}— ${note.name} (${note.email})`;
       location.href = `mailto:${P.email}?subject=${encodeURIComponent("Café Minj: a note from " + note.name)}&body=${encodeURIComponent(body)}`;
-      return served("Your email app is opening with the note ready to send.");
+      return served("Your email app should be open with the note ready. Press Send there and it's on its way.");
     }
     send.disabled = true; send.textContent = "Sending…";
     try {
@@ -144,5 +145,94 @@
   }
   renderCV();
 
-  Cafe.pages = { openBill, closeBill, openBook, closeBook };
+  /* ---------- the Express Counter (#work): my work in 30 seconds ---------- */
+  function renderWork() {
+    const W = D.work || [], edu = shelfItems("brew-school").filter(it => it.station === "machine");
+    const block = (k, v) => v ? `<div class="story-part"><h4>${k}</h4><p>${esc(v)}</p></div>` : "";
+    const cup = (w, i) => {
+      const it = item(w.chapter) || {};
+      return `<article class="flight-cup" id="work-${esc(w.id)}" aria-labelledby="wt-${esc(w.id)}">
+        <div class="flight-top">
+          <span class="flight-n" aria-hidden="true">0${i + 1}</span>
+          <svg class="flight-art" viewBox="0 0 120 120" aria-hidden="true">${A.item(it.art || "espresso", it)}</svg>
+          <span class="flight-kind">${esc(w.cup)}</span>
+        </div>
+        <h3 id="wt-${esc(w.id)}">${esc(w.title)}</h3>
+        <p class="flight-org">${esc(w.org)}<br><span>${esc(w.role)} · ${esc(w.period)}</span></p>
+        <p class="flight-teaser">${esc(w.teaser)}</p>
+        <p class="flight-outcome"><b>Outcome.</b> ${esc(w.outcome)}</p>
+        <details class="flight-more" data-story="${esc(w.id)}">
+          <summary>Read the full story</summary>
+          ${block("The challenge", w.challenge)}${block("My part", w.responsibility)}${block("My approach", w.approach)}
+          <div class="story-part"><h4>What I did</h4><ul>${w.actions.map(a => `<li>${esc(a)}</li>`).join("")}</ul></div>
+          ${w.note ? `<p class="story-note">${esc(w.note)}</p>` : ""}
+          <div class="story-part"><h4>Skills it shows</h4><p class="flight-skills">${w.skills.map(k => `<span>${esc(k)}</span>`).join("")}</p></div>
+          <a class="text-link share-link" href="#work/${esc(w.id)}">Link to this story</a>
+        </details>
+      </article>`;
+    };
+    $("#work-card").innerHTML = `
+      <header class="work-head">
+        <p class="work-eyebrow">The Express Counter</p>
+        <h1 id="work-title" tabindex="-1">In a hurry? Have an espresso.</h1>
+        <p class="work-sub">My professional journey in 30 seconds.</p>
+      </header>
+      <section class="work-card" aria-label="Who I am">
+        <div class="work-me">
+          ${P.photo ? `<img class="work-photo" src="${esc(P.photo)}" alt="Photo of ${esc(P.name)}" width="88" height="88" loading="lazy">` : ""}
+          <div>
+            <h2 class="work-name">${esc(P.name)}</h2>
+            <p class="work-role"><b>${esc(P.role)}</b> · ${esc(P.employer)}</p>
+            <p class="work-meta">${esc(P.city)} · MBA, IIM Jammu (2026) · B.Tech ECE, NIT Puducherry (2024)</p>
+          </div>
+        </div>
+        <p class="work-pitch">${esc(P.pitch)}</p>
+        <div class="work-actions">
+          ${P.resumePdf ? `<a class="btn btn-gold" href="${esc(P.resumePdf)}" download data-track="download_cv">Download CV (PDF)</a>` : ""}
+          <a class="btn btn-ink" href="${esc(P.linkedin)}" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn btn-ink" href="mailto:${esc(P.email)}">Email me</a>
+        </div>
+        <div class="work-cols">
+          <div><h3>Right now</h3><ul>${(P.now || []).map(n => `<li>${esc(n)}</li>`).join("")}</ul></div>
+          <div><h3>Education</h3><ul>${edu.map(e => `<li><b>${esc(e.role)}</b><br>${esc(e.org)}, ${esc(e.period)}</li>`).join("")}</ul></div>
+        </div>
+      </section>
+      <section class="flight" aria-labelledby="flight-title">
+        <h2 id="flight-title">The tasting flight <span>three stories, one cup each</span></h2>
+        <div class="flight-row">${W.map(cup).join("")}</div>
+      </section>
+      <section class="work-card proof" aria-labelledby="proof-title">
+        <h2 id="proof-title">Proof in the cup</h2>
+        <ul>${(D.achievements || []).map(a => `<li>${esc(a)}</li>`).join("")}</ul>
+        <h3>Roles I'm built for</h3>
+        <p class="work-roles">${(P.lookingFor || []).map(r => `<span>${esc(r)}</span>`).join("")}</p>
+      </section>
+      <footer class="work-foot">
+        <p>That was the espresso. The full café has ${D.items.length} chapters, a bookshelf and a barista who writes your name on the cup.</p>
+        <div class="work-actions">
+          <a class="btn btn-gold" href="#inside">Walk into the café</a>
+          <a class="btn btn-line" href="#cv">Read the full CV</a>
+          <a class="btn btn-line" href="mailto:${esc(P.email)}">Get in touch</a>
+        </div>
+      </footer>`;
+    if (P.resumePdf) $("#work-pdf").href = P.resumePdf; else $("#work-pdf").hidden = true;
+    /* opening a story counts once per visit, and keeps the link in the address bar */
+    $("#work-card").addEventListener("toggle", e => {
+      const d = e.target; if (!d.open || !d.dataset.story) return;
+      if (!d.dataset.seen) { d.dataset.seen = 1; Cafe.track("view_case_study", { story: d.dataset.story }); }
+      const want = "#work/" + d.dataset.story;
+      if (location.hash !== want) history.replaceState(null, "", want);
+    }, true);
+  }
+  renderWork();
+  /* #work/<story>: open that story and bring it into view */
+  function focusStory(id) {
+    const d = id && $(`#work-${CSS.escape(id)} details`);
+    if (!d) return false;
+    d.open = true;
+    requestAnimationFrame(() => d.closest(".flight-cup").scrollIntoView({ block: "start" }));
+    return true;
+  }
+
+  Cafe.pages = { openBill, closeBill, openBook, closeBook, focusStory };
 })();

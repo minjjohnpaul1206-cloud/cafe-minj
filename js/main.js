@@ -24,11 +24,15 @@
       <ul>${shelfItems(s.id).map(i => `<li><button type="button" data-act="visit:${i.id}">${esc(i.name)}</button></li>`).join("")}</ul>
     </div>`).join("");
 
+  const words = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty"];
+  const count = n => words[n] || String(n);
+  $("#street-count").textContent = `${count(D.shelves.length)[0].toUpperCase() + count(D.shelves.length).slice(1)} shelves, ${count(D.items.length)} chapters of my work. Pick anything and I'll make it for you inside.`;
+  if (P.pitch) $("#intro-pitch").textContent = P.pitch;
+
   /* on touch screens people tap, they don't click */
-  if (matchMedia("(pointer: coarse)").matches) {
-    $("#door-hint-text").textContent = "Tap the door!";
-    $("#howto-door").textContent = "Tap the door";
-  }
+  if (matchMedia("(pointer: coarse)").matches) $("#door-hint-text").textContent = "Tap the door!";
+  /* the café's pictures start loading once the street has settled, so walking in is instant */
+  addEventListener("load", () => setTimeout(() => { if (state.view === "street") scene.wake(); }, 1500));
 
   let entering = false;
   async function enter() { // the door swings open and we walk into the light
@@ -51,16 +55,30 @@
   }
 
   /* ---------- views: #inside, #cv, or the street ---------- */
-  const views = { street: $("#view-street"), inside: $("#view-inside"), cv: $("#view-cv") };
-  function show(v) {
-    if (state.view === v) return;
+  const views = { street: $("#view-street"), inside: $("#view-inside"), cv: $("#view-cv"), work: $("#view-work") };
+  const titles = {
+    street: `${P.name} | Business Development, Market Research & Marketing`,
+    inside: `Inside Café Minj | ${P.name}'s portfolio`,
+    cv: `${P.name} | CV`,
+    work: `The Express Counter | ${P.name}'s work in 30 seconds`,
+  };
+  function show(v, story) {
+    if (state.view === v) { if (v === "work") pages.focusStory(story); return; }
     const from = state.view;
     state.view = v;
     Object.entries(views).forEach(([k, el]) => (el.hidden = k !== v));
     scrollTo(0, 0);
-    document.title = v === "cv" ? `${P.name} | Resume` : `${P.name} | Sales and Marketing Portfolio`;
-    if (v === "inside") Cafe.track("walk_in", { from: from || "direct link" });
+    document.title = titles[v];
+    if (v === "inside") { Cafe.track("walk_in", { from: from || "direct link" }); scene.wake(); }
     if (v === "cv") Cafe.track("view_cv", { from: from || "direct link" });
+    if (v === "work") Cafe.track("view_work", { from: from || "direct link", story: story || "none" });
+    /* keyboard and screen-reader users land at the top of the new view, not on a hidden button */
+    if (from) {
+      const target = { cv: "#cv-paper h1", work: "#work-title", inside: ".stage", street: "#view-street h1" }[v];
+      const el = $(target);
+      if (el) { if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "-1"); el.focus({ preventScroll: true }); }
+    }
+    if (v === "work" && story) pages.focusStory(story);
     if (v === "street") resetStreet();
     if (v === "inside") {
       if (!reduce) views.inside.animate([{ opacity: 0, filter: "brightness(1.6)" }, { opacity: 1, filter: "none" }], { duration: 700, easing: "ease-out" });
@@ -81,7 +99,10 @@
       }
     }
   }
-  const route = () => show({ cv: "cv", inside: "inside" }[location.hash.slice(1)] || "street");
+  function route() {
+    const [v, story] = location.hash.slice(1).split("/");
+    show({ cv: "cv", inside: "inside", work: "work" }[v] || "street", story);
+  }
   function goStreet() {
     history.pushState(null, "", location.pathname + location.search);
     route();
@@ -94,7 +115,7 @@
     streetmenu: () => scrollToEl("#street-menu"),
     board: () => scrollToEl("#board"),
     reading: () => scrollToEl("#reading"),
-    skip: counter.skip,
+    skip: () => { Cafe.track("skip_show"); counter.skip(); },
     books: counter.openBooks, book: counter.serveBook, openbook: counter.reopenBook,
     certs: counter.openCerts, cert: counter.serveCert,
     "close-book": pages.closeBook,
@@ -106,10 +127,12 @@
     cup: counter.pickCup, othername: counter.otherName,
     card: counter.cardChoice,
     bill: counter.bill, "close-bill": pages.closeBill, print: () => { Cafe.track("print_cv"); print(); },
-    cv: () => (location.hash = "cv"),
+    cv: () => { Cafe.track("recruiter_shortcut", { to: "cv", place: state.view }); location.hash = "cv"; },
+    shortcut: to => { Cafe.track("recruiter_shortcut", { to, place: state.view }); location.hash = to; },
+    storynow: () => counter.storyNow(),
     story: () => scrollToEl("#served"), counter: () => scrollToEl(".stage"),
   };
-  const allowedWhileBusy = ["cv", "bill", "close-bill", "print", "story", "board", "reading", "close-book", "skip"];
+  const allowedWhileBusy = ["cv", "shortcut", "bill", "close-bill", "print", "story", "board", "reading", "close-book", "skip", "storynow"];
 
   document.addEventListener("click", e => {
     const el = e.target.closest("[data-act]");
@@ -118,6 +141,31 @@
     if (el.tagName === "A") e.preventDefault();
     if (state.busy && !allowedWhileBusy.includes(verb)) return;
     actions[verb]?.(arg);
+  });
+
+  /* the drawings you can click (door, jars, shelves, books, frames) are buttons for the keyboard too */
+  function labelFor(act) {
+    const [verb, arg] = act.split(":");
+    const it = verb === "item" ? Cafe.item(arg) : verb === "jar" ? D.items.find(i => i.jarIndex === +arg) : null;
+    return {
+      enter: "Open the café door and walk in", rules: "Read the house rules", books: "Browse my bookshelf", bill: "Ask for the bill and contact details",
+      certs: "Look at the certificates on the wall",
+      shelf: Cafe.shelf(arg) ? `${Cafe.shelf(arg).label}: ${Cafe.shelf(arg).sub}` : "Open this shelf",
+      book: D.writing?.[+arg] ? `Read "${D.writing[+arg].title}"` : "Read this book",
+      cert: D.learning?.[+arg] ? `See the certificate: ${D.learning[+arg].title}` : "See this certificate",
+    }[verb] || (it ? `Order ${it.name}` : null);
+  }
+  document.querySelectorAll("svg [data-act]").forEach(el => {
+    if (el.closest('[aria-hidden="true"]')) return;   // the street picture is decorative: "Walk in" is its button
+    const label = labelFor(el.dataset.act);
+    if (!label) return;
+    el.setAttribute("role", "button"); el.setAttribute("tabindex", "0"); el.setAttribute("aria-label", label);
+  });
+  document.addEventListener("keydown", e => {
+    const el = e.target.closest?.('[role="button"][data-act]');
+    if (!el || el.tagName === "BUTTON" || (e.key !== "Enter" && e.key !== " ")) return;
+    e.preventDefault();
+    el.dispatchEvent(new MouseEvent("click", { bubbles: true }));
   });
 
   addEventListener("hashchange", route);

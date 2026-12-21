@@ -29,7 +29,7 @@ window.Cafe = (() => {
     view: null, greeted: false, busy: false,
     step: "greet", shelf: null, pending: null,
     tray: [],                                   // ordered this visit
-    stamps: store.get("stamps", []).filter(item), // loyalty card, all visits
+    stamps: [...new Set(store.get("stamps", []))].filter(item), // loyalty card, all visits: one stamp per chapter
     name: savedName,                            // null = not asked yet, "" = skipped
     holder: store.get("holder", savedName || ""), // whose loyalty card this is (the person paying)
     cupFor: null,                               // a cup for someone else: their name, your stamp

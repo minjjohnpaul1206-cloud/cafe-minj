@@ -3,17 +3,42 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>John Paul Minj | Sales and Marketing Portfolio</title>
-  <meta name="description" content="Portfolio and resume of John Paul Minj: sales and marketing, MBA (IIM Jammu), B.Tech (NIT Puducherry). Presented as an interactive café where every menu item is a chapter of his work.">
+  <title>John Paul Minj | Business Development, Market Research &amp; Marketing</title>
+  <meta name="description" content="John Paul Minj: business development and market research for European machine builders exploring India. MBA, IIM Jammu; B.Tech ECE, NIT Puducherry. A portfolio and CV built as an interactive café, with a 30-second Express Counter for recruiters.">
+  <meta name="author" content="John Paul Minj">
+  <link rel="canonical" href="https://johnpaulminj.com/">
   <meta name="theme-color" content="#14354A">
-  <meta property="og:title" content="John Paul Minj | Sales and Marketing Portfolio">
-  <meta property="og:description" content="An interactive resume, built as a café: order any chapter of John Paul Minj's work in sales and marketing.">
-  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Café Minj">
+  <meta property="og:title" content="John Paul Minj | Business Development &amp; Market Research">
+  <meta property="og:description" content="I help European machine builders explore the Indian market, identify the right customers and start meaningful business conversations. My portfolio, built as a café, with my work in 30 seconds at the Express Counter.">
+  <meta property="og:type" content="profile">
+  <meta property="profile:first_name" content="John Paul">
+  <meta property="profile:last_name" content="Minj">
   <meta property="og:url" content="https://johnpaulminj.com/">
-  <meta property="og:image" content="https://johnpaulminj.com/assets/og-image.png?v=5">
+  <meta property="og:image" content="https://johnpaulminj.com/assets/og-image.png?v=6">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="John Paul Minj's portfolio: an illustrated café front with his barista character">
   <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "John Paul Minj",
+    "url": "https://johnpaulminj.com/",
+    "image": "https://johnpaulminj.com/assets/john.jpg",
+    "jobTitle": "Business Development & Market Research",
+    "worksFor": { "@type": "Organization", "name": "Eckstein Engineering Business Solutions" },
+    "alumniOf": [
+      { "@type": "CollegeOrUniversity", "name": "Indian Institute of Management Jammu" },
+      { "@type": "CollegeOrUniversity", "name": "National Institute of Technology Puducherry" }
+    ],
+    "address": { "@type": "PostalAddress", "addressLocality": "Pune", "addressCountry": "IN" },
+    "email": "mailto:hello@johnpaulminj.com",
+    "sameAs": ["https://www.linkedin.com/in/johnpaulminj/"],
+    "knowsAbout": ["Business development", "B2B sales", "Market research", "India market entry", "Go-to-market strategy", "Marketing strategy", "Account management"]
+  }
+  </script>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -37,27 +62,25 @@
           <p class="tagline">Engineer by training.<br>Seller by choice.</p>
         </div>
       </div>
-      <p>This is my resume, built as a café. It is a portfolio, not a real café: every item on the menu is a chapter of my work in sales and marketing. Walk in, order anything, and I'll make it for you at the counter.</p>
+      <p class="intro-pitch" id="intro-pitch">I help European machine builders explore the Indian market, identify the right customers and start meaningful business conversations.</p>
+      <p class="intro-note">This is my portfolio, built as a café (not a real one). Every item on the menu is a chapter of my work.</p>
       <div class="intro-actions">
         <button class="btn btn-gold" type="button" data-act="enter">Walk in</button>
-        <a class="btn btn-line" href="#cv">Read the plain resume</a>
+        <a class="btn btn-line" href="#cv" data-act="shortcut:cv">View my CV</a>
+        <a class="btn btn-line" href="#work" data-act="shortcut:work">My work in 30 seconds</a>
       </div>
-      <ol class="howto">
-        <li id="howto-door">Click the door</li>
-        <li>Order a chapter of my work</li>
-        <li>Watch me make it, then read the story</li>
-      </ol>
       <button class="text-link" type="button" data-act="streetmenu">Or read the menu before you come in</button>
     </div>
    </div>
 
     <div class="street-menu" id="street-menu">
       <h2>On the board today</h2>
-      <p>Five shelves, sixteen chapters of my work. Pick anything and I'll make it for you inside.</p>
+      <p id="street-count">Pick anything and I'll make it for you inside.</p>
       <div class="street-shelves" id="street-shelves"></div>
       <div class="street-menu-actions">
         <button class="btn btn-gold" type="button" data-act="enter">Walk in</button>
-        <a class="btn btn-line" href="#cv">Read the plain resume</a>
+        <a class="btn btn-line" href="#cv" data-act="shortcut:cv">View my CV</a>
+        <a class="btn btn-line" href="#work" data-act="shortcut:work">My work in 30 seconds</a>
       </div>
     </div>
   </section>
@@ -70,6 +93,7 @@
         <button class="btn btn-small btn-ghost guide-btn" type="button" data-act="guide">Guide</button>
         <button class="btn btn-small btn-ghost hide-sm" type="button" data-act="board">Menu</button>
         <button class="btn btn-small btn-ghost hide-sm" type="button" data-act="reading">Reading</button>
+        <a class="btn btn-small btn-line" href="#work" data-act="shortcut:work" title="The Express Counter: my work in 30 seconds">Express</a>
         <a class="btn btn-small btn-line" href="#cv">CV</a>
         <button class="btn btn-small btn-gold" type="button" data-act="bill">Contact</button>
         <button class="btn btn-small btn-ghost" type="button" data-act="street">Step outside</button>
@@ -128,13 +152,26 @@
   <!-- ============ CV (recruiter quick view) ============ -->
   <section id="view-cv" class="view cv" aria-label="Curriculum vitae" hidden>
     <div class="cv-bar">
-      <a class="btn btn-small btn-line" href="#inside">Back to the café</a>
+      <a class="btn btn-small btn-line" href="#inside"><span aria-hidden="true">←</span>&nbsp;<span class="hide-xs">Back to the&nbsp;</span>café</a>
       <div class="cv-bar-right">
-        <a class="btn btn-small btn-line" id="cv-pdf" hidden download>Download PDF</a>
-        <button class="btn btn-small btn-gold" type="button" data-act="print">Print / save as PDF</button>
+        <a class="btn btn-small btn-line" href="#work">Express<span class="hide-xs">&nbsp;counter</span></a>
+        <a class="btn btn-small btn-line" id="cv-pdf" hidden download data-track="download_cv"><span class="hide-xs">Download&nbsp;</span>PDF</a>
+        <button class="btn btn-small btn-gold hide-sm" type="button" data-act="print">Print</button>
       </div>
     </div>
     <article class="cv-paper" id="cv-paper"></article>
+  </section>
+
+  <!-- ============ THE EXPRESS COUNTER (#work): my work in 30 seconds ============ -->
+  <section id="view-work" class="view work" aria-labelledby="work-title" hidden>
+    <div class="cv-bar">
+      <a class="btn btn-small btn-line" href="#inside"><span aria-hidden="true">←</span>&nbsp;<span class="hide-xs">Back to the&nbsp;</span>café</a>
+      <div class="cv-bar-right">
+        <a class="btn btn-small btn-line" href="#cv">Full CV</a>
+        <a class="btn btn-small btn-gold" id="work-pdf" download data-track="download_cv"><span class="hide-xs">Download&nbsp;</span>CV</a>
+      </div>
+    </div>
+    <div class="work-wrap" id="work-card"></div>
   </section>
 
   <!-- ============ A BOOK FROM THE SHELF ============ -->

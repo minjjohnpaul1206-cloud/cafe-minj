@@ -421,7 +421,7 @@ window.ART = (function () {
         ${[[-16, -46], [14, -48], [0, -62], [-6, -38], [12, -36]].map(([x, y], i) => `<path d="M0,-34 L${x * .6},${y + 12}" stroke="#3E6B45" stroke-width="3"/>`).join("")}
         ${poin(-16, -48, .95)}${poin(15, -50, .9)}${poin(0, -66, 1)}${poin(-2, -40, .75)}</g>`;
 
-    return `<svg id="scene" viewBox="0 0 1600 800" role="img" aria-label="Inside Café Minj: ${person.firstName} stands behind the counter, with an espresso machine, a pastry case and a shelf of glass jars.">
+    return `<svg id="scene" viewBox="0 0 1600 800" role="group" aria-label="Inside Café Minj: ${person.firstName} stands behind the counter, with an espresso machine, a pastry case and a shelf of glass jars.">
       <defs>
         <radialGradient id="lampGlow"><stop offset="0" stop-color="#FFE3A3" stop-opacity=".55"/><stop offset="1" stop-color="#FFE3A3" stop-opacity="0"/></radialGradient>
         <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9DC2AE"/><stop offset="1" stop-color="#B4D3C1"/></linearGradient>

@@ -16,7 +16,7 @@
     { at: ".loyalty", title: "Your loyalty card",
       text: "Every chapter you open adds a stamp. Fill the card and a real coffee with me is on the house." },
     { at: ".topnav", title: "In a hurry?",
-      text: "CV is my plain resume. Contact brings the bill, with my email, phone and LinkedIn. Guide replays this tour." },
+      text: "Express is my work in 30 seconds, three short stories. CV is my plain resume. Contact brings the bill, with my email, phone and LinkedIn." },
   ];
 
   const root = document.createElement("div");

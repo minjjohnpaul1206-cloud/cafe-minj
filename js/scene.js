@@ -6,7 +6,19 @@
   const { A, D, P, $, reduce, speed, wait, usesCup, state } = Cafe;
   const NS = "http://www.w3.org/2000/svg";
 
-  $("#scene-host").innerHTML = A.interior(P, D.shelves, D.rules, D.writing || [], D.learning || [], D.season);
+  /* every picture in the café waits (data-href) until someone heads inside: the CV and the
+     Express Counter open without downloading the barista's 37 poses */
+  $("#scene-host").innerHTML = A.interior(P, D.shelves, D.rules, D.writing || [], D.learning || [], D.season)
+    .replace(/<image ([^>]*?)href="/g, '<image $1data-href="');
+  let awake = false;
+  function wake() {
+    if (awake) return; awake = true;
+    const imgs = [...document.querySelectorAll("#scene-host image[data-href]")];
+    const first = imgs.filter(i => !i.dataset.pose || ["idle", "blink", "talk1", "talk2", "wave1", "wave2", "wave3"].includes(i.dataset.pose));
+    const later = imgs.filter(i => !first.includes(i));
+    first.forEach(i => i.setAttribute("href", i.dataset.href));     // what you see on arrival
+    setTimeout(() => later.forEach(i => i.setAttribute("href", i.dataset.href)), 600); // the rest right after
+  }
   const svg = $("#scene"), barista = $("#barista"), inner = $("#barista-inner");
   const armL = $("#armL"), armR = $("#armR"), layer = $("#items-layer");
   armL.style.transform = armR.style.transform = "rotate(0deg)";
@@ -425,5 +437,5 @@
     setTimeout(() => s.remove(), 1100);
   }
 
-  Cafe.scene = { serve, wave, tw, clear: clearCounter, bubble, sfx, talk, react };
+  Cafe.scene = { serve, wave, tw, clear: clearCounter, bubble, sfx, talk, react, wake };
 })();
