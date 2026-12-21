@@ -18,16 +18,16 @@ window.CAFE = {
        sales and marketing roles in any industry. */
     headline: "Business Development | Market Research | B2B Sales | Go-to-Market | Marketing Strategy",
     /* One line on the street and the Express Counter: what I do, for whom */
-    pitch: "I pitch Eckstein's India market, supply-chain and engineering services to European clients, and manage the account once they sign on.",
+    pitch: "I pitch Eckstein's India market, supply-chain, manufacturing and engineering services to European clients, then manage the account.",
     /* "Right now" on the Express Counter: the current job in three lines */
     now: [
-      "Pitch Eckstein's services to European clients: India market discovery, market development and market studies; supply-chain management in India; and engineering and automation through the Build-Operate-Transfer (BOT) model.",
+      "Pitch Eckstein's services to European clients: India market discovery, market development and market studies; supply-chain and manufacturing management in India; and engineering and automation through the Build-Operate-Transfer (BOT) model.",
       "Once a client comes on board, run their India market discovery and market study: market size, competitors, target customers and how they operate.",
       "Account manager for one Eckstein client.",
     ],
     /* Roles I'm aiming for: shown on the Express Counter, never with a salary */
     lookingFor: ["Business Development", "Enterprise Sales", "Product Marketing", "Go-to-Market Strategy", "Market Intelligence", "Founder's Office", "Growth & Marketing Strategy", "Sales & Marketing Operations"],
-    summary: "Business development and account management at Eckstein Engineering Business Solutions: pitching Eckstein's services to European clients (India market discovery and development, supply-chain management, and engineering and automation through the Build-Operate-Transfer model), running India market studies for clients who come on board, and managing a client account. MBA, IIM Jammu (2026); B.Tech in Electronics and Communication Engineering, NIT Puducherry (2024). Earlier, closed 14 of 60 qualified prospects (23%) in a six-week sales project, and led the marketing strategy for a farm-stay turnaround in which revenue doubled within a month. An engineering background makes technical products quick to learn and easy to explain to customers.",
+    summary: "Business development and account management at Eckstein Engineering Business Solutions: pitching Eckstein's services to European clients (India market discovery and development, supply-chain and manufacturing management, and engineering and automation through the Build-Operate-Transfer model), running India market studies for clients who come on board, and managing a client account. MBA, IIM Jammu (2026); B.Tech in Electronics and Communication Engineering, NIT Puducherry (2024). Earlier, closed 14 of 60 qualified prospects (23%) in a six-week sales project, and led the marketing strategy for a farm-stay turnaround in which revenue doubled within a month. An engineering background makes technical products quick to learn and easy to explain to customers.",
     email: "hello@johnpaulminj.com",
     phone: "+91 99332 24856",
     phoneHref: "tel:+919933224856",
@@ -86,21 +86,21 @@ window.CAFE = {
       id: "market-entry", image: "assets/work/market-entry.webp", cup: "Espresso", chapter: "eckstein-espresso",
       title: "Pitching India to European machine builders",
       org: "Eckstein Engineering Business Solutions", role: "Business Development & Market Research", period: "Apr 2026 – Present",
-      teaser: "Pitching Eckstein's market, supply-chain and engineering services to European clients, then running their India market study and managing the account.",
+      teaser: "Pitching Eckstein's market, supply-chain, manufacturing and engineering services to European clients, then running their India market study and managing the account.",
       challenge: "European, mostly German, industrial companies are curious about India but cautious. Before they commit engineers or money, they need to know which customers exist, how Indian manufacturers actually work, and whether setting up here makes sense for them.",
-      responsibility: "Pitch Eckstein's three services to European clients (India market development, supply chain, and engineering through Build-Operate-Transfer), then deliver the market discovery work and manage one client account.",
+      responsibility: "Pitch Eckstein's three services to European clients (India market development, supply chain and manufacturing, and engineering through Build-Operate-Transfer), then deliver the market discovery work and manage one client account.",
       approach: "Start with the market, not the pitch: segment it, see how customers really operate, then shape the conversation around what each client needs, including saying so when the answer is no.",
       actions: [
         "Pitched Eckstein's India market discovery, market development and market-study services to European clients.",
-        "Pitched Eckstein's supply-chain management in India, and its engineering and automation services through the Build-Operate-Transfer (BOT) model.",
+        "Pitched Eckstein's supply-chain and manufacturing management in India, and its engineering and automation services through the Build-Operate-Transfer (BOT) model.",
         "Ran company-specific cold email and calling campaigns to German Mittelstand machine builders and secured introductory meetings with owner-managers and senior decision-makers.",
         "For clients on board, ran India market discovery and market studies: market size, competitors, target segments and how Indian customers produce and buy.",
         "Account manager for one Eckstein client.",
         "Prioritised accounts in Excel, maintained the account research database and built the corporate pitch deck.",
       ],
-      outcome: "Clients get one partner for India, from the first market read through supply chain and engineering, and a single account manager who knows their business.",
+      outcome: "Clients get one partner for India, from the first market read through supply chain, manufacturing and engineering, and a single account manager who knows their business.",
       note: "Client names and figures stay confidential.",
-      skills: ["Consultative selling", "Account management", "Market discovery", "Supply chain", "BOT model"],
+      skills: ["Consultative selling", "Account management", "Market discovery", "Supply chain & manufacturing", "BOT model"],
     },
     {
       id: "gaudham", image: "assets/work/gaudham.webp", cup: "Latte", chapter: "periyar-latte",
@@ -175,7 +175,7 @@ window.CAFE = {
       period: "Apr 2026 – Present", place: "Pune, India",
       line: "A concentrated shot of German–Indian market entry. Short, intense, and it lands.",
       notes: [
-        "Pitch Eckstein's services to European clients: India market discovery, market development and market studies; supply-chain management in India; and engineering and automation through the Build-Operate-Transfer (BOT) and Global Engineering Centre (GEC) model.",
+        "Pitch Eckstein's services to European clients: India market discovery, market development and market studies; supply-chain and manufacturing management in India; and engineering and automation through the Build-Operate-Transfer (BOT) and Global Engineering Centre (GEC) model.",
         "Generate leads through company-specific cold email and cold-calling campaigns to German Mittelstand machine builders, securing introductory meetings with owner-managers and senior decision-makers.",
         "Once clients are on board, run India market discovery and market studies: market sizing, competitive landscape and target customer segmentation.",
         "Account manager for one Eckstein client.",
