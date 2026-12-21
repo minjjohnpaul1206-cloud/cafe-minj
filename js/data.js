@@ -83,7 +83,7 @@ window.CAFE = {
      Each opens at johnpaulminj.com/#work/<id>. No client names, no confidential figures. */
   work: [
     {
-      id: "market-entry", cup: "Espresso", chapter: "eckstein-espresso",
+      id: "market-entry", image: "assets/work/market-entry.webp", cup: "Espresso", chapter: "eckstein-espresso",
       title: "Helping European machine builders size up India",
       org: "Eckstein Engineering Business Solutions", role: "Business Development & Market Research", period: "Apr 2026 – Present",
       teaser: "Market research, account prioritisation and consultative outreach for European industrial companies exploring India.",
@@ -103,7 +103,7 @@ window.CAFE = {
       skills: ["Market intelligence", "Account prioritisation", "Consultative selling", "Cross-functional coordination", "Sales process"],
     },
     {
-      id: "gaudham", cup: "Latte", chapter: "periyar-latte",
+      id: "gaudham", image: "assets/work/gaudham.webp", cup: "Latte", chapter: "periyar-latte",
       title: "Turning past guests into the growth plan",
       org: "Gaudham Farm Stay · Periyar Dairy Farm LLP", role: "Marketing Intern", period: "Apr – May 2025",
       teaser: "Customer interviews, a sharper USP and a returning-guest offer for a farm stay's turnaround.",
@@ -121,7 +121,7 @@ window.CAFE = {
       skills: ["Customer research", "Positioning & USP", "SEO keyword research", "Creative briefing", "Re-engagement"],
     },
     {
-      id: "edukon", cup: "Macchiato", chapter: "edukon-macchiato",
+      id: "edukon", image: "assets/work/edukon.webp", cup: "Macchiato", chapter: "edukon-macchiato",
       title: "Six weeks, sixty prospects, fourteen customers",
       org: "Edukon Digital", role: "Sales & Marketing Intern (live project)", period: "Oct – Nov 2024",
       teaser: "The full sales cycle for digital courses: 14 of 60 qualified prospects became paying customers.",

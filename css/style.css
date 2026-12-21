@@ -598,11 +598,16 @@ dialog#book-dialog::backdrop { background: rgba(10, 18, 15, .75); backdrop-filte
 .flight { margin: 44px 0; }
 .flight > h2 { text-align: center; font-size: var(--step-3); color: var(--gold-soft); }
 .flight > h2 span { display: block; font-family: var(--hand); font-size: 1.1rem; color: var(--ivory); opacity: .8; }
-.flight-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 24px; align-items: start; }
+.flight-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 24px; align-items: stretch; }
+.flight-cup { display: flex; flex-direction: column; }
+.flight-cup .flight-more { margin-top: auto; padding-top: 12px; }
 .story-note { margin: 10px 0 0; font-size: .85rem; font-style: italic; color: #5a5f5b; }
 .flight-cup { position: relative; background: #FBF7EE; color: var(--ink); border-radius: 12px; padding: 20px 20px 18px; box-shadow: 0 14px 40px -22px rgba(0, 0, 0, .8); scroll-margin-top: 70px; }
 .flight-cup::before { content: ""; position: absolute; inset: 7px; border: 1px solid rgba(106, 58, 34, .18); border-radius: 8px; pointer-events: none; }
 .flight-top { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.flight-pic { display: block; width: calc(100% + 40px); max-width: none; height: auto; aspect-ratio: 4 / 3; object-fit: cover; margin: -20px -20px 14px; border-radius: 12px 12px 0 0; }
+.flight-cup:has(.flight-pic)::before, .flight-cup:has(.flight-pic) .flight-art { display: none; }
+.flight-cup:has(.flight-pic) { overflow: hidden; }
 .flight-n { font-family: var(--display); font-size: 1.9rem; color: #8A5A16; line-height: 1; }
 .flight-art { width: 56px; height: 56px; background: var(--ivory); border-radius: 50%; padding: 4px; }
 .flight-art .wisps { display: none; }
@@ -645,8 +650,10 @@ svg [role="button"]:focus-visible { outline: 3px solid var(--gold-soft); outline
   .topnav { flex: 1 1 100%; gap: 6px; }
   .topnav .btn { flex: 1 1 0; justify-content: center; padding-inline: 6px; white-space: nowrap; }
 }
+.show-xs { display: none; }
 @media (max-width: 480px) {
   .hide-xs { display: none; }
+  .show-xs { display: inline; }
   .cv-bar { padding-inline: 10px; gap: 6px; }
   .cv-bar-right { gap: 6px; }
   .cv-bar .btn-small { padding: 0 .8em; }

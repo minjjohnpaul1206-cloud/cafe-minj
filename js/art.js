@@ -943,10 +943,10 @@ window.ART = (function () {
       <image href="${art.scene}" x="0" y="0" width="1600" height="900" preserveAspectRatio="none"/>
       <!-- sign lettering -->
       <g>
-        <text x="900" y="246" text-anchor="middle" font-family="Rozha One, serif" font-size="80" letter-spacing="5" fill="${C.gold}">CAFÉ MINJ</text>
-        <text x="640" y="232" text-anchor="middle" font-family="Rozha One, serif" font-size="22" fill="${C.goldSoft}">कॅफे</text>
-        <text x="1160" y="232" text-anchor="middle" font-family="Rozha One, serif" font-size="22" fill="${C.goldSoft}">मिंज</text>
-        <text x="900" y="274" text-anchor="middle" font-family="Mukta, sans-serif" font-size="18" letter-spacing="3" fill="${C.ivory}" opacity=".85">Andaman-grown. Pune-roasted.</text>
+        <text x="900" y="238" text-anchor="middle" font-family="Rozha One, serif" font-size="80" letter-spacing="5" fill="${C.gold}">CAFÉ MINJ</text>
+        <text x="640" y="224" text-anchor="middle" font-family="Rozha One, serif" font-size="22" fill="${C.goldSoft}">कॅफे</text>
+        <text x="1160" y="224" text-anchor="middle" font-family="Rozha One, serif" font-size="22" fill="${C.goldSoft}">मिंज</text>
+        <text x="900" y="266" text-anchor="middle" font-family="Mukta, sans-serif" font-size="18" letter-spacing="3" fill="${C.ivory}" opacity=".85">Andaman-grown. Pune-roasted.</text>
       </g>
       <!-- chalkboard -->
       <g font-family="Kalam, cursive" text-anchor="middle">

@@ -152,6 +152,7 @@
     const cup = (w, i) => {
       const it = item(w.chapter) || {};
       return `<article class="flight-cup" id="work-${esc(w.id)}" aria-labelledby="wt-${esc(w.id)}">
+        ${w.image ? `<img class="flight-pic" src="${esc(w.image)}" alt="" width="800" height="600" loading="lazy" decoding="async">` : ""}
         <div class="flight-top">
           <span class="flight-n" aria-hidden="true">0${i + 1}</span>
           <svg class="flight-art" viewBox="0 0 120 120" aria-hidden="true">${A.item(it.art || "espresso", it)}</svg>
