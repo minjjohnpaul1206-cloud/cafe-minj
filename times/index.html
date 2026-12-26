@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>₹40 for delivery or ₹60 for fries? | The Café Minj Times, Issue 1</title>
+  <meta name="description" content="The Café Minj Times, Issue 1: the ₹20 maths behind free-delivery offers, why the medium cup exists, and a free checklist to use before you tap Pay.">
+  <link rel="canonical" href="https://johnpaulminj.com/times/">
+  <meta name="theme-color" content="#F4ECDA">
+  <meta property="og:site_name" content="The Café Minj Times">
+  <meta property="og:title" content="₹40 for delivery or ₹60 for fries?">
+  <meta property="og:description" content="Issue 1 of The Café Minj Times: small money, big decisions. Pick one, then see the maths.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://johnpaulminj.com/times/">
+  <meta property="og:image" content="https://johnpaulminj.com/assets/og-image.png?v=8">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Kalam&family=Mukta:wght@400;500;600;700;800&family=Rozha+One&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #F4ECDA; --paper-2: #EDE2C9; --ink: #1D211F; --ink-soft: #4A4F4B;
+      --rule: #2A2A27; --bottle: #14354A; --gold: #BF8B3B; --gold-deep: #8A5A16;
+      --chili: #B5452E; --chili-deep: #8E3220; --mint: #A8CBB7;
+      --display: "Rozha One", Georgia, serif; --body: "Mukta", system-ui, sans-serif; --hand: "Kalam", cursive;
+      --measure: 66ch;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 64px; }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
+    body {
+      margin: 0; color: var(--ink); font: 400 1.0625rem/1.6 var(--body);
+      background: var(--paper);
+      background-image:
+        radial-gradient(circle at 20% 10%, rgba(255,255,255,.5), transparent 40%),
+        radial-gradient(circle at 80% 70%, rgba(191,139,59,.07), transparent 45%);
+    }
+    a { color: var(--bottle); text-underline-offset: 3px; }
+    a:hover { color: var(--chili-deep); }
+    :focus-visible { outline: 3px solid var(--chili); outline-offset: 3px; border-radius: 3px; }
+    .skip { position: absolute; left: -999px; top: 8px; background: var(--bottle); color: #fff; padding: 8px 14px; z-index: 20; border-radius: 6px; }
+    .skip:focus { left: 8px; }
+    .sheet { max-width: 1120px; margin: 0 auto; padding: 0 clamp(14px, 4vw, 40px) 48px; }
+
+    /* ---------- top strip + masthead ---------- */
+    .strip { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-size: .82rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; padding: 10px 0 8px; border-bottom: 1px solid var(--rule); }
+    .strip a { font-weight: 700; }
+    .masthead { text-align: center; padding: 18px 0 10px; border-bottom: 4px double var(--rule); }
+    .masthead h1 { font: 400 clamp(2.3rem, 9vw, 5.4rem)/1 var(--display); margin: 0; letter-spacing: -.01em; }
+    .masthead h1 .the { display: block; font-size: .32em; letter-spacing: .3em; text-transform: uppercase; font-family: var(--body); font-weight: 700; margin-bottom: .35em; }
+    .masthead p { max-width: none; margin-left: auto; margin-right: auto; }
+    .deva { font-size: 1rem; color: var(--gold-deep); margin: 8px 0 0; font-weight: 600; }
+    .motto { font: 400 1.15rem/1.3 var(--hand); margin: 4px 0 0; }
+    .dateline { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px 16px; font-size: .86rem; padding: 7px 0; border-bottom: 1px solid var(--rule); }
+    .dateline b { font-weight: 700; }
+
+    /* ---------- section nav ---------- */
+    .sections { position: sticky; top: 0; z-index: 10; background: rgba(244,236,218,.96); backdrop-filter: blur(4px); border-bottom: 1px solid var(--rule); }
+    .sections ul { list-style: none; margin: 0 auto; padding: 0 clamp(14px, 4vw, 40px); max-width: 1120px; display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+    .sections ul::-webkit-scrollbar { display: none; }
+    .sections a { display: block; white-space: nowrap; padding: 12px 10px; min-height: 44px; font-weight: 700; font-size: .92rem; color: var(--ink); text-decoration: none; border-bottom: 3px solid transparent; }
+    .sections a:hover, .sections a[aria-current="true"] { border-bottom-color: var(--chili); color: var(--chili-deep); }
+
+    /* ---------- typography ---------- */
+    .kicker { font-size: .8rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--chili-deep); margin: 0 0 6px; }
+    h2 { font: 400 clamp(1.8rem, 5.2vw, 3.3rem)/1.06 var(--display); margin: 0 0 12px; }
+    h3 { font: 400 clamp(1.35rem, 3.6vw, 1.75rem)/1.15 var(--display); margin: 26px 0 8px; }
+    .standfirst { font-size: clamp(1.1rem, 2.4vw, 1.3rem); line-height: 1.45; font-weight: 500; max-width: var(--measure); margin: 0 0 16px; }
+    .byline { font-size: .86rem; color: var(--ink-soft); margin: 0 0 18px; }
+    p { max-width: var(--measure); margin: 0 0 14px; }
+    .col > p:first-of-type::first-letter { float: left; font: 400 3.4em/.8 var(--display); padding: .08em .08em 0 0; color: var(--chili-deep); }
+    .rule { border: 0; border-top: 1px solid var(--rule); margin: 34px 0; }
+    .rule.thick { border-top: 4px double var(--rule); }
+    .story { padding-top: 26px; }
+
+    /* ---------- lead layout ---------- */
+    .lead-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 34px; align-items: start; }
+    .figure { margin: 0; }
+    .figure svg { display: block; width: 100%; height: auto; border: 1px solid var(--rule); background: #F9F3E5; }
+    .figure figcaption { font-size: .85rem; color: var(--ink-soft); padding-top: 6px; font-style: italic; }
+    .facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid var(--rule); margin: 4px 0 18px; background: #F9F3E5; }
+    .facts div { padding: 10px 12px; border-right: 1px solid var(--rule); }
+    .facts div:last-child { border-right: 0; }
+    .facts dt { font-size: .74rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); }
+    .facts dd { margin: 0; font: 400 1.5rem/1.2 var(--display); }
+
+    /* ---------- the poll ---------- */
+    .poll { border: 2px solid var(--rule); padding: 18px; background: #FBF6EA; margin: 6px 0 20px; }
+    .poll legend { font: 400 1.35rem/1.2 var(--display); padding: 0 6px; }
+    .poll .hint { font: 400 1rem/1.3 var(--hand); color: var(--ink-soft); margin: 0 0 12px; }
+    .choices { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .choice { font: 700 1.05rem/1.25 var(--body); color: var(--ink); background: var(--paper); border: 2px solid var(--rule); border-radius: 10px; padding: 14px 12px; min-height: 76px; cursor: pointer; text-align: left; display: flex; gap: 10px; align-items: center; transition: transform .15s, background .15s; }
+    .choice:hover { transform: translateY(-2px); background: #fff; }
+    .choice .tag { flex: none; font: 400 1.25rem/1 var(--display); background: var(--bottle); color: #fff; border-radius: 6px; padding: 8px 8px 6px; min-width: 58px; text-align: center; }
+    .choice[data-choice="fries"] .tag { background: var(--chili); }
+    .choice[aria-pressed="true"] { background: #fff; box-shadow: 0 0 0 3px var(--gold) inset; }
+    .choice[aria-pressed="true"]::after { content: "✓ your pick"; margin-left: auto; font: 400 .95rem var(--hand); color: var(--gold-deep); }
+    .poll .skipmaths { margin: 12px 0 0; font-size: .92rem; }
+    .linkbtn { background: none; border: 0; padding: 10px 0; min-height: 44px; font: inherit; color: var(--bottle); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+    .reveal[hidden] { display: none; }
+    .verdict { font: 400 1.25rem/1.35 var(--display); margin: 0 0 12px; }
+    .bills { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 0 0 16px; }
+    .bill { background: #fff; border: 1px dashed var(--rule); padding: 14px 14px 12px; font-variant-numeric: tabular-nums; position: relative; }
+    .bill.mine { border: 2px solid var(--gold); }
+    .bill h4 { margin: 0 0 6px; font: 800 .8rem/1.2 var(--body); letter-spacing: .1em; text-transform: uppercase; }
+    .bill table { width: 100%; border-collapse: collapse; font-size: .98rem; }
+    .bill td { padding: 3px 0; }
+    .bill td:last-child { text-align: right; }
+    .bill tr.total td { border-top: 1px solid var(--rule); font-weight: 800; font-size: 1.1rem; padding-top: 6px; }
+    .bill .gets { font-size: .88rem; color: var(--ink-soft); margin: 8px 0 0; }
+    .diff { display: flex; gap: 14px; align-items: center; border-top: 2px solid var(--rule); border-bottom: 2px solid var(--rule); padding: 12px 0; margin: 0 0 18px; }
+    .diff .big { font: 400 clamp(2.6rem, 9vw, 3.6rem)/1 var(--display); color: var(--chili-deep); }
+    .diff p { margin: 0; }
+    .box { border-left: 5px solid var(--gold); background: #FBF6EA; padding: 12px 16px; margin: 18px 0; max-width: var(--measure); }
+    .box.takeaway { border-left-color: var(--chili); }
+    .box h4 { margin: 0 0 4px; font: 800 .82rem/1.2 var(--body); letter-spacing: .12em; text-transform: uppercase; }
+    .box p:last-child { margin-bottom: 0; }
+
+    /* ---------- calculator ---------- */
+    .calc { border: 1px solid var(--rule); background: #F9F3E5; padding: 18px; }
+    .calc-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .calc label { display: block; font-weight: 700; font-size: .88rem; margin-bottom: 4px; }
+    .money { display: flex; align-items: center; border: 2px solid var(--rule); border-radius: 8px; background: #fff; }
+    .money span { padding: 0 8px 0 10px; font-weight: 700; }
+    .money input { width: 100%; min-width: 0; border: 0; padding: 10px 10px 10px 0; font: 600 1.05rem var(--body); background: transparent; color: var(--ink); }
+    .money input:focus { outline: none; }
+    .money:focus-within { box-shadow: 0 0 0 3px var(--chili); }
+    .calc-out { font-size: 1.05rem; background: #fff; border: 1px dashed var(--rule); padding: 12px 14px; font-variant-numeric: tabular-nums; }
+    .calc-out p { margin: 0 0 6px; }
+    .calc-out p:last-child { margin: 0; }
+    .calc-out .advice { font-weight: 700; }
+
+    /* ---------- second story ---------- */
+    .two-col { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 34px; align-items: start; }
+    .cups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; align-items: end; margin: 6px 0 8px; }
+    .cup { background: none; border: 2px solid transparent; border-radius: 10px; padding: 8px 4px 10px; cursor: pointer; font: inherit; color: var(--ink); text-align: center; }
+    .cup:hover { background: #FBF6EA; }
+    .cup[aria-pressed="true"] { border-color: var(--gold); background: #FBF6EA; }
+    .cup svg { display: block; margin: 0 auto 6px; height: auto; }
+    .cup b { display: block; font: 400 1.25rem/1.1 var(--display); }
+    .cup small { display: block; color: var(--ink-soft); font-size: .85rem; }
+    .cup-note { min-height: 3.2em; font-size: .98rem; background: #fff; border: 1px dashed var(--rule); padding: 10px 12px; }
+    .price-table { width: 100%; border-collapse: collapse; margin: 12px 0 6px; font-variant-numeric: tabular-nums; font-size: .98rem; }
+    .price-table caption { text-align: left; font-weight: 800; font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; padding-bottom: 4px; }
+    .price-table th, .price-table td { border-bottom: 1px solid #b9ad94; padding: 7px 6px; text-align: right; }
+    .price-table th:first-child, .price-table td:first-child { text-align: left; }
+    .price-table thead th { border-bottom: 2px solid var(--rule); font-size: .85rem; }
+    .small-print { font-size: .82rem; color: var(--ink-soft); font-style: italic; }
+
+    /* ---------- checklist ---------- */
+    .checklist { list-style: none; padding: 0; margin: 0 0 14px; counter-reset: c; max-width: var(--measure); }
+    .checklist li { border-bottom: 1px solid #c9bda4; }
+    .checklist label { display: flex; gap: 12px; align-items: flex-start; padding: 12px 4px; cursor: pointer; min-height: 48px; }
+    .checklist input { flex: none; width: 22px; height: 22px; margin: 2px 0 0; accent-color: var(--chili); }
+    .checklist b { display: block; }
+    .checklist span span { display: block; font-size: .92rem; color: var(--ink-soft); }
+    .check-status { font: 400 1.15rem/1.3 var(--hand); margin: 0 0 12px; }
+    .btns { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn { font: 700 .98rem var(--body); border-radius: 999px; padding: 10px 18px; min-height: 44px; cursor: pointer; border: 2px solid var(--rule); background: var(--paper); color: var(--ink); text-decoration: none; display: inline-flex; align-items: center; }
+    .btn:hover { background: #fff; }
+    .btn.solid { background: var(--bottle); color: #fff; border-color: var(--bottle); }
+    .btn.solid:hover { background: #0C2131; color: #fff; }
+
+    /* ---------- founder note + footer ---------- */
+    .note { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 18px; align-items: start; border: 2px solid var(--rule); padding: 18px; background: #FBF6EA; }
+    .note img { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; border: 3px solid var(--gold); }
+    .note .sig { font: 400 1.3rem/1 var(--hand); margin: 8px 0 12px; }
+    .next { font-size: .95rem; }
+    footer { border-top: 4px double var(--rule); margin-top: 40px; padding-top: 14px; font-size: .86rem; color: var(--ink-soft); }
+    footer p { max-width: none; }
+
+    @media (max-width: 860px) {
+      .lead-grid, .two-col { grid-template-columns: 1fr; gap: 20px; }
+      .calc-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 520px) {
+      body { font-size: 1rem; }
+      .masthead { padding: 12px 0 8px; }
+      .dateline .mid { display: none; }
+      .dateline { justify-content: space-between; font-size: .8rem; }
+      .story { padding-top: 18px; }
+      .byline { margin-bottom: 12px; }
+      .sections ul { mask-image: linear-gradient(90deg, #000 85%, transparent); -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); }
+      .strip { font-size: .72rem; }
+      .facts { grid-template-columns: 1fr 1fr; }
+      .facts div:nth-child(2) { border-right: 0; }
+      .facts div:nth-child(-n+2) { border-bottom: 1px solid var(--rule); }
+      .choices, .bills { grid-template-columns: 1fr; }
+      .note { grid-template-columns: 1fr; }
+      .poll, .calc { padding: 14px; }
+      .col > p:first-of-type::first-letter { font-size: 2.9em; }
+    }
+    @media (max-width: 360px) { .calc-grid { grid-template-columns: 1fr; } .dateline { font-size: .8rem; } }
+    @media print {
+      .sections, .skip, .poll .choices, .calc, .btns, .strip a { display: none !important; }
+      .reveal[hidden] { display: block !important; }
+      body { background: #fff; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#lead">Skip to the lead story</a>
+
+  <header class="sheet" role="banner">
+    <div class="strip">
+      <a href="../" data-track="times_to_portfolio">← Back to Café Minj</a>
+      <span>Free. Chai not included.</span>
+    </div>
+    <div class="masthead">
+      <h1><span class="the">The</span>Café Minj Times</h1>
+      <p class="deva" lang="hi">चाय, चर्चा और थोड़ा हिसाब</p>
+      <p class="motto">Chai, chatter and a little arithmetic.</p>
+    </div>
+    <div class="dateline">
+      <span><b>Issue 1</b> · December 2026</span>
+      <span class="mid">Printed (well, typed) in Pune</span>
+      <span>Small money, big decisions</span>
+    </div>
+  </header>
+
+  <nav class="sections" aria-label="Sections in this issue">
+    <ul>
+      <li><a href="#lead">Lead story</a></li>
+      <li><a href="#calculator">Your basket</a></li>
+      <li><a href="#cups">Three cups</a></li>
+      <li><a href="#checklist">Checklist</a></li>
+      <li><a href="#note">From the counter</a></li>
+      <li><a href="../" data-track="times_to_portfolio">Portfolio</a></li>
+    </ul>
+  </nav>
+
+  <main class="sheet" id="main">
+    <!-- ================= LEAD ================= -->
+    <article class="story" id="lead" aria-labelledby="lead-h">
+      <p class="kicker">Lead story · Money</p>
+      <h2 id="lead-h">₹40 for delivery or ₹60 for fries?</h2>
+      <p class="standfirst">Your basket says ₹240. The app says delivery is free at ₹300. One of these choices costs ₹20 more. Pick yours before you read the maths.</p>
+      <p class="byline">By John Paul Minj · 4-minute read · All prices are made up, the dilemma isn't</p>
+
+      <div class="lead-grid">
+        <div>
+          <dl class="facts" aria-label="The situation">
+            <div><dt>Basket</dt><dd>₹240</dd></div>
+            <div><dt>Delivery fee</dt><dd>₹40</dd></div>
+            <div><dt>Free delivery at</dt><dd>₹300</dd></div>
+            <div><dt>Fries</dt><dd>₹60</dd></div>
+          </dl>
+
+          <fieldset class="poll">
+            <legend>It's 10 pm. What do you do?</legend>
+            <p class="hint">Tap one. There's no wrong answer, only totals.</p>
+            <div class="choices">
+              <button type="button" class="choice" data-choice="fee" aria-pressed="false" aria-controls="reveal">
+                <span class="tag">₹40</span><span>Pay the delivery fee</span>
+              </button>
+              <button type="button" class="choice" data-choice="fries" aria-pressed="false" aria-controls="reveal">
+                <span class="tag">₹60</span><span>Add the fries, skip the fee</span>
+              </button>
+            </div>
+            <p class="skipmaths"><button type="button" class="linkbtn" data-choice="none" aria-controls="reveal">Just show me the maths</button></p>
+          </fieldset>
+        </div>
+
+        <figure class="figure" aria-labelledby="fig1-cap">
+          <svg viewBox="0 0 480 360" role="img" aria-labelledby="fig1-t fig1-d">
+            <title id="fig1-t">A café balance scale</title>
+            <desc id="fig1-d">A brass balance scale on a café counter. One pan holds a delivery scooter tagged ₹40, the other a carton of fries tagged ₹60. The scale tips towards the fries, with a small note between them that says the gap is ₹20.</desc>
+            <defs>
+              <pattern id="tiles" width="24" height="24" patternUnits="userSpaceOnUse"><rect width="24" height="24" fill="#EFE3C8"/><path d="M0 0h24v24" fill="none" stroke="#E2D2AF" stroke-width="1.5"/></pattern>
+              <linearGradient id="brass" x1="0" x2="1"><stop offset="0" stop-color="#9E6F2A"/><stop offset=".5" stop-color="#E2B868"/><stop offset="1" stop-color="#9E6F2A"/></linearGradient>
+              <linearGradient id="wood" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#7A4528"/><stop offset="1" stop-color="#4A2717"/></linearGradient>
+            </defs>
+            <rect width="480" height="360" fill="url(#tiles)"/>
+            <!-- window with night sky -->
+            <rect x="300" y="26" width="150" height="104" rx="6" fill="#14354A" stroke="#4A2717" stroke-width="6"/>
+            <path d="M375 26v104M300 78h150" stroke="#4A2717" stroke-width="4"/>
+            <circle cx="420" cy="50" r="10" fill="#F3EEE3"/><circle cx="425" cy="46" r="9" fill="#14354A"/>
+            <g fill="#E8C48A"><circle cx="322" cy="44" r="1.6"/><circle cx="350" cy="62" r="1.3"/><circle cx="395" cy="100" r="1.5"/><circle cx="335" cy="108" r="1.2"/></g>
+            <!-- bunting -->
+            <path d="M18 20 Q130 48 250 22" fill="none" stroke="#6A3A22" stroke-width="1.5"/>
+            <g><path d="M40 26l9 18 9-15z" fill="#B5452E"/><path d="M78 33l9 18 9-16z" fill="#BF8B3B"/><path d="M118 37l9 17 9-17z" fill="#A8CBB7"/><path d="M158 36l9 17 9-18z" fill="#B5452E"/><path d="M198 31l9 17 9-19z" fill="#BF8B3B"/></g>
+            <!-- clock: 10 pm -->
+            <circle cx="70" cy="112" r="30" fill="#F9F3E5" stroke="#4A2717" stroke-width="5"/>
+            <path d="M70 112V92M70 112l-13 -8" stroke="#1D211F" stroke-width="3" stroke-linecap="round"/>
+            <!-- counter -->
+            <rect x="0" y="292" width="480" height="68" fill="url(#wood)"/>
+            <rect x="0" y="286" width="480" height="10" fill="#8E5530"/>
+            <!-- scale stand -->
+            <path d="M226 286h28l-6-14h-16z" fill="#7A5220"/>
+            <rect x="236" y="118" width="8" height="156" fill="url(#brass)"/>
+            <circle cx="240" cy="116" r="10" fill="#E2B868" stroke="#7A5220" stroke-width="2"/>
+            <!-- beam tilted down towards fries (right) -->
+            <g transform="rotate(7 240 116)">
+              <rect x="96" y="112" width="288" height="8" rx="4" fill="url(#brass)"/>
+              <!-- left pan: scooter -->
+              <path d="M110 120 L86 196 M110 120 L134 196" stroke="#7A5220" stroke-width="1.6"/>
+              <path d="M70 196 h80 q-6 16 -40 16 q-34 0 -40 -16z" fill="url(#brass)"/>
+              <g transform="translate(78 150)">
+                <circle cx="12" cy="40" r="7" fill="#1D211F"/><circle cx="54" cy="40" r="7" fill="#1D211F"/>
+                <circle cx="12" cy="40" r="2.5" fill="#C9C3B5"/><circle cx="54" cy="40" r="2.5" fill="#C9C3B5"/>
+                <path d="M8 36 q4-14 22-14 h12 l8 -14 h6 l-6 16 q12 2 12 12z" fill="#14354A"/>
+                <rect x="2" y="12" width="22" height="16" rx="2" fill="#BF8B3B"/>
+                <path d="M46 8 l4 -6 h6" stroke="#1D211F" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+              </g>
+              <!-- right pan: fries -->
+              <path d="M370 120 L346 196 M370 120 L394 196" stroke="#7A5220" stroke-width="1.6"/>
+              <path d="M330 196 h80 q-6 16 -40 16 q-34 0 -40 -16z" fill="url(#brass)"/>
+              <g transform="translate(350 128)">
+                <g fill="#F2C14E" stroke="#C7922A" stroke-width="1"><rect x="6" y="8" width="6" height="36" rx="2" transform="rotate(-8 9 26)"/><rect x="14" y="2" width="6" height="40" rx="2"/><rect x="22" y="6" width="6" height="38" rx="2" transform="rotate(6 25 25)"/><rect x="30" y="10" width="6" height="34" rx="2" transform="rotate(12 33 27)"/></g>
+                <path d="M0 30 h40 l-5 38 h-30z" fill="#B5452E"/>
+                <path d="M8 44 q12 10 24 0" stroke="#F3EEE3" stroke-width="3" fill="none" stroke-linecap="round"/>
+              </g>
+            </g>
+            <!-- price tags -->
+            <g font-family="Rozha One, Georgia, serif" font-size="22" text-anchor="middle">
+              <g transform="translate(108 244)"><rect x="-32" y="-20" width="64" height="30" rx="5" fill="#14354A"/><text y="3" fill="#fff">₹40</text></g>
+              <g transform="translate(372 262)"><rect x="-32" y="-20" width="64" height="30" rx="5" fill="#B5452E"/><text y="3" fill="#fff">₹60</text></g>
+            </g>
+            <!-- chalk note -->
+            <g transform="translate(240 316) rotate(-3)">
+              <rect x="-74" y="-18" width="148" height="34" rx="4" fill="#1D2B27" stroke="#6A3A22" stroke-width="3"/>
+              <text y="6" text-anchor="middle" fill="#F3EEE3" font-family="Kalam, cursive" font-size="17">the gap? ₹20</text>
+            </g>
+          </svg>
+          <figcaption id="fig1-cap">The scale tips towards fries. Your wallet tips the other way, by ₹20.</figcaption>
+        </figure>
+      </div>
+
+      <div class="reveal" id="reveal" hidden aria-live="polite">
+        <p class="verdict" id="verdict" tabindex="-1"></p>
+        <div class="bills">
+          <section class="bill" id="bill-fee" aria-label="Bill if you pay the delivery fee">
+            <h4>Pay the fee</h4>
+            <table>
+              <tr><td>Basket</td><td>₹240</td></tr>
+              <tr><td>Delivery fee</td><td>₹40</td></tr>
+              <tr class="total"><td>You pay</td><td id="total-fee">₹280</td></tr>
+            </table>
+            <p class="gets">You get: your order.</p>
+          </section>
+          <section class="bill" id="bill-fries" aria-label="Bill if you add fries">
+            <h4>Add the fries</h4>
+            <table>
+              <tr><td>Basket</td><td>₹240</td></tr>
+              <tr><td>Fries</td><td>₹60</td></tr>
+              <tr><td>Delivery fee</td><td>₹0</td></tr>
+              <tr class="total"><td>You pay</td><td id="total-fries">₹300</td></tr>
+            </table>
+            <p class="gets">You get: your order, plus fries.</p>
+          </section>
+        </div>
+        <div class="diff">
+          <span class="big" id="gap">₹20</span>
+          <p><b>That's the real price of the fries.</b> Adding them costs you ₹20 more than paying the fee. You get ₹60 worth of fries for ₹20 extra, but only if you wanted fries in the first place.</p>
+        </div>
+
+        <div class="col">
+          <h3>Why the fries feel like the clever choice</h3>
+          <p>A delivery fee buys you nothing you can eat. Paying it feels like losing ₹40. Fries are something you get to hold, and they make the fee vanish, so your brain books the whole thing as "saved ₹40" instead of "spent ₹20 more". That's perceived value: what a choice feels worth, not what it costs.</p>
+          <h3>The framing</h3>
+          <p>"Free delivery above ₹300" and "₹40 charge on orders below ₹300" are the same rule. The first sounds like a reward for spending more. The second sounds like a fine for spending less. Sellers usually pick the first wording, for obvious reasons. Thresholds like this are a common way to nudge a basket up a little; nothing sinister, just worth noticing.</p>
+        </div>
+
+        <aside class="box takeaway" aria-label="Takeaway">
+          <h4>The takeaway: the ₹20 test</h4>
+          <p>Ask: <b>would I buy these fries for ₹20 on their own?</b> If yes, add them; it's a decent deal. If no, pay the ₹40. ₹280 is the smaller bill, and a delivery fee is a fee, not a failure.</p>
+        </aside>
+      </div>
+      <noscript><p class="box">The maths: paying the fee totals ₹280 (₹240 + ₹40). Adding fries totals ₹300 (₹240 + ₹60, delivery free). The fries really cost you ₹20 extra.</p></noscript>
+    </article>
+
+    <hr class="rule">
+
+    <!-- ================= CALCULATOR ================= -->
+    <section class="story" id="calculator" aria-labelledby="calc-h">
+      <p class="kicker">Try it · Your basket</p>
+      <h2 id="calc-h">Run the ₹20 test on your own order</h2>
+      <p>Put in your real numbers. The paper does the maths, so you don't have to at 10 pm.</p>
+      <form class="calc" id="calc" novalidate>
+        <div class="calc-grid">
+          <div><label for="c-basket">Basket</label><div class="money"><span aria-hidden="true">₹</span><input id="c-basket" name="basket" type="number" inputmode="numeric" min="0" step="1" value="240"></div></div>
+          <div><label for="c-fee">Delivery fee</label><div class="money"><span aria-hidden="true">₹</span><input id="c-fee" name="fee" type="number" inputmode="numeric" min="0" step="1" value="40"></div></div>
+          <div><label for="c-free">Free delivery at</label><div class="money"><span aria-hidden="true">₹</span><input id="c-free" name="free" type="number" inputmode="numeric" min="0" step="1" value="300"></div></div>
+          <div><label for="c-add">Add-on price</label><div class="money"><span aria-hidden="true">₹</span><input id="c-add" name="addon" type="number" inputmode="numeric" min="0" step="1" value="60"></div></div>
+        </div>
+        <div class="calc-out" id="calc-out" aria-live="polite"></div>
+      </form>
+    </section>
+
+    <hr class="rule">
+
+    <!-- ================= CUPS ================= -->
+    <article class="story" id="cups" aria-labelledby="cups-h">
+      <p class="kicker">Brand desk · Menus</p>
+      <h2 id="cups-h">The medium cup isn't really for you</h2>
+      <p class="standfirst">Three cup sizes, three prices. One of them is mostly there to make another look good.</p>
+      <div class="two-col">
+        <div>
+          <div class="cups" role="group" aria-label="Tap a cup to see its price per 100 ml">
+            <button type="button" class="cup" data-cup="0" aria-pressed="false">
+              <svg width="58" height="74" viewBox="0 0 58 74" aria-hidden="true"><path d="M8 18h42l-5 52H13z" fill="#F3EEE3" stroke="#1D211F" stroke-width="2.5"/><rect x="4" y="10" width="50" height="9" rx="3" fill="#14354A"/><rect x="11" y="36" width="36" height="14" fill="#BF8B3B"/></svg>
+              <b>₹120</b><small>Small · 200 ml</small>
+            </button>
+            <button type="button" class="cup" data-cup="1" aria-pressed="false">
+              <svg width="68" height="94" viewBox="0 0 68 94" aria-hidden="true"><path d="M8 20h52l-6 70H14z" fill="#F3EEE3" stroke="#1D211F" stroke-width="2.5"/><rect x="4" y="10" width="60" height="10" rx="3" fill="#14354A"/><rect x="11" y="44" width="46" height="16" fill="#BF8B3B"/></svg>
+              <b>₹170</b><small>Medium · 300 ml</small>
+            </button>
+            <button type="button" class="cup" data-cup="2" aria-pressed="false">
+              <svg width="78" height="114" viewBox="0 0 78 114" aria-hidden="true"><path d="M8 22h62l-7 88H15z" fill="#F3EEE3" stroke="#1D211F" stroke-width="2.5"/><rect x="4" y="10" width="70" height="12" rx="3" fill="#14354A"/><rect x="12" y="52" width="54" height="18" fill="#B5452E"/></svg>
+              <b>₹190</b><small>Large · 400 ml</small>
+            </button>
+          </div>
+          <p class="cup-note" id="cup-note" aria-live="polite">Tap a cup to see what each 100 ml costs.</p>
+          <table class="price-table">
+            <caption>The menu, worked out</caption>
+            <thead><tr><th scope="col">Cup</th><th scope="col">Price</th><th scope="col">Per 100 ml</th><th scope="col">Next 100 ml</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Small · 200 ml</th><td>₹120</td><td>₹60</td><td>+₹50</td></tr>
+              <tr><th scope="row">Medium · 300 ml</th><td>₹170</td><td>₹57</td><td>+₹20</td></tr>
+              <tr><th scope="row">Large · 400 ml</th><td>₹190</td><td>₹48</td><td>—</td></tr>
+            </tbody>
+          </table>
+          <p class="small-print">"Next 100 ml" is what the next size up costs you for its extra 100 ml. Prices are illustrative. They don't come from any real café's menu. Per-100 ml figures are rounded to the nearest rupee.</p>
+        </div>
+        <div class="col">
+          <p>Look at the jumps. Small to medium costs ₹50 for an extra 100 ml. Medium to large costs just ₹20 for the same 100 ml. Put next to the medium, the large looks like a steal, and that's the point. Marketers call the medium a decoy: an option few people pick, priced to push them towards the one next to it.</p>
+          <p>For the café, it works: more people trade up to the large, and the average bill goes up without a single discount sign. For you, the fix is simple: choose the size you'd finish. ₹190 for coffee you leave half-drunk is not a bargain; it's ₹190.</p>
+          <aside class="box" aria-label="If you run a brand">
+            <h4>If you run a brand</h4>
+            <p>Three options beat two because people like to compare. But the decoy only keeps working if the bigger option is honestly worth it. Shrink the large or water it down and customers notice, then they remember.</p>
+          </aside>
+        </div>
+      </div>
+    </article>
+
+    <hr class="rule">
+
+    <!-- ================= CHECKLIST ================= -->
+    <section class="story" id="checklist" aria-labelledby="check-h">
+      <p class="kicker">Free to use · Cut it out (or screenshot it)</p>
+      <h2 id="check-h">Before you tap Pay: a 7-point checklist</h2>
+      <p>Seven quick questions for any offer, coupon or "add ₹X more" banner. Tick the ones you've actually answered.</p>
+      <ol class="checklist" id="checklist-list">
+        <li><label><input type="checkbox"><span><b>Did I compare the totals, not the discounts?</b><span>₹280 vs ₹300 beats "free delivery!" every time.</span></span></label></li>
+        <li><label><input type="checkbox"><span><b>Would I buy the add-on at its real extra cost?</b><span>Fries at ₹60 minus the ₹40 fee saved = ₹20. Is it worth ₹20 to you?</span></span></label></li>
+        <li><label><input type="checkbox"><span><b>Am I using this coupon just because it exists?</b><span>A coupon for something you didn't want is a cost, not a saving.</span></span></label></li>
+        <li><label><input type="checkbox"><span><b>Did I check the price per unit?</b><span>Per 100 ml, per kg, per month. The big pack isn't always cheaper.</span></span></label></li>
+        <li><label><input type="checkbox"><span><b>Is a countdown deciding for me?</b><span>"Offer ends in 09:59" is a timer, not a reason.</span></span></label></li>
+        <li><label><input type="checkbox"><span><b>Is this the size I'll actually finish?</b><span>Leftovers count as money too.</span></span></label></li>
+        <li><label><input type="checkbox"><span><b>Will I still want it in 10 minutes?</b><span>If yes, buy it happily. If no, you just saved the whole amount.</span></span></label></li>
+      </ol>
+      <p class="check-status" id="check-status" aria-live="polite">0 of 7 ticked. Take your time.</p>
+      <div class="btns">
+        <button type="button" class="btn solid" id="copy-list">Copy the checklist</button>
+        <button type="button" class="btn" id="print-list">Print this issue</button>
+        <button type="button" class="btn" id="reset-list">Untick all</button>
+      </div>
+    </section>
+
+    <hr class="rule thick">
+
+    <!-- ================= FOUNDER NOTE ================= -->
+    <section class="story" id="note" aria-labelledby="note-h">
+      <div class="note">
+        <img src="../assets/john-photo.jpg" alt="Photo of John Paul Minj" width="84" height="84" loading="lazy">
+        <div>
+          <p class="kicker">From the counter</p>
+          <h2 id="note-h" style="font-size:clamp(1.5rem,4vw,2.1rem)">Why a café needs a newspaper</h2>
+          <p>Hi, I'm John Paul. By day I work in business development and market research; the rest of the time I think about why we buy what we buy. Marketing textbooks call it consumer behaviour. The rest of us call it "why did I order fries?"</p>
+          <p>The Times is where I'll write about the small numbers behind everyday choices: offers, menus, prices that end in 9. Short issues, plain English, maths you can check.</p>
+          <p class="sig">— John Paul</p>
+          <div class="btns">
+            <a class="btn solid" href="../" data-track="times_to_portfolio">Visit my portfolio</a>
+            <a class="btn" href="../#cv" data-track="times_to_cv">See my CV</a>
+          </div>
+          <p class="next" style="margin-top:14px"><b>Coming up in Issue 2:</b> why ₹99 feels a lot cheaper than ₹100.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>The Café Minj Times is an independent side project by John Paul Minj. Prices in this issue are made-up examples; nothing here describes a specific company, and none of it is financial advice.</p>
+      <p><a href="../" data-track="times_to_portfolio">← Back to Café Minj</a> · <a href="#main">Back to the top</a></p>
+    </footer>
+  </main>
+
+  <script src="../js/analytics.js"></script>
+  <script>
+  /* =====================  THE CAFÉ MINJ TIMES, ISSUE 1  ===================== */
+  (() => {
+    const track = (n, p) => (window.cafeTrack || (() => {}))(n, p);
+    const rupee = n => "₹" + Math.round(n).toLocaleString("en-IN");
+
+    /* The maths, in one place (tested). basket + fee vs basket + add-on, where
+       delivery is free once the bill reaches freeAt. */
+    function bills(basket, fee, freeAt, addon) {
+      const feeIfAny = total => (total >= freeAt ? 0 : fee);
+      const payFee = basket + feeIfAny(basket);
+      const withAddon = basket + addon + feeIfAny(basket + addon);
+      return {
+        payFee, withAddon,
+        extra: withAddon - payFee,                         // what the add-on really costs you
+        alreadyFree: basket >= freeAt,
+        unlocks: basket < freeAt && basket + addon >= freeAt,
+        shortBy: Math.max(0, freeAt - basket - addon),            // still short, even with the add-on
+      };
+    }
+    window.TimesMath = { bills };
+
+    /* ---------- lead story poll ---------- */
+    const BASKET = 240, FEE = 40, FREE_AT = 300, FRIES = 60;
+    const lead = bills(BASKET, FEE, FREE_AT, FRIES);
+    const $ = s => document.querySelector(s);
+    $("#total-fee").textContent = rupee(lead.payFee);
+    $("#total-fries").textContent = rupee(lead.withAddon);
+    $("#gap").textContent = rupee(lead.extra);
+
+    const reveal = $("#reveal"), verdict = $("#verdict");
+    const lines = {
+      fee: `You paid the fee: ${rupee(lead.payFee)}. The smaller bill, and no fries you didn't plan on.`,
+      fries: `You added the fries: ${rupee(lead.withAddon)}. Tasty, and ${rupee(lead.extra)} more than paying the fee.`,
+      none: `Fair enough. Here are both bills side by side.`,
+    };
+    let picked = null;
+    document.querySelectorAll("[data-choice]").forEach(b => b.addEventListener("click", () => {
+      const c = b.dataset.choice;
+      document.querySelectorAll(".choice").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.choice === c)));
+      $("#bill-fee").classList.toggle("mine", c === "fee");
+      $("#bill-fries").classList.toggle("mine", c === "fries");
+      verdict.textContent = lines[c];
+      const first = reveal.hidden;
+      reveal.hidden = false;
+      if (first) verdict.focus({ preventScroll: true });
+      if (first) reveal.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+      if (c !== picked) track("times_choice", { choice: c, issue: 1 });
+      picked = c;
+      try { localStorage.setItem("cafeminj.times1.choice", c); } catch {}
+    }));
+    try { const saved = localStorage.getItem("cafeminj.times1.choice"); if (saved && lines[saved]) {
+      document.querySelectorAll(".choice").forEach(x => x.setAttribute("aria-pressed", String(x.dataset.choice === saved)));
+      $("#bill-" + (saved === "fries" ? "fries" : "fee")).classList.toggle("mine", saved !== "none");
+      verdict.textContent = lines[saved]; reveal.hidden = false; picked = saved;
+    } } catch {}
+
+    /* ---------- calculator ---------- */
+    const form = $("#calc"), out = $("#calc-out");
+    let calcTracked = false;
+    function num(id) { const v = Number($(id).value); return Number.isFinite(v) && v >= 0 ? Math.round(v) : NaN; }
+    function runCalc(user) {
+      const b = num("#c-basket"), f = num("#c-fee"), t = num("#c-free"), a = num("#c-add");
+      if ([b, f, t, a].some(Number.isNaN)) { out.innerHTML = "<p>Use whole rupee amounts of 0 or more.</p>"; return; }
+      const r = bills(b, f, t, a);
+      let html = `<p>Pay the fee: <b>${rupee(r.payFee)}</b> &nbsp;·&nbsp; Add the add-on: <b>${rupee(r.withAddon)}</b></p>`;
+      if (r.alreadyFree) {
+        html += `<p class="advice">Delivery is already free. The add-on costs its full ${rupee(a)}: buy it only if you want it.</p>`;
+      } else if (r.unlocks) {
+        html += `<p>The add-on unlocks free delivery, so it really costs you <b>${rupee(r.extra)}</b>, not ${rupee(a)}.</p>`;
+        html += r.extra <= 0
+          ? `<p class="advice">The add-on pays for itself. Add it, unless you'd throw it away.</p>`
+          : `<p class="advice">The ₹20 test, your version: would you buy it for ${rupee(r.extra)}? Yes: add it. No: pay the fee.</p>`;
+      } else {
+        html += `<p class="advice">The add-on doesn't reach ${rupee(t)}, so you'd pay the fee and the add-on. Even with it, you're ${rupee(r.shortBy)} short of free delivery.</p>`;
+      }
+      out.innerHTML = html;
+      if (user && !calcTracked) { calcTracked = true; track("times_calculator", { issue: 1 }); }
+    }
+    form.addEventListener("input", () => runCalc(true));
+    form.addEventListener("submit", e => e.preventDefault());
+    runCalc(false);
+
+    /* ---------- cups ---------- */
+    const cups = [{ name: "Small", ml: 200, p: 120 }, { name: "Medium", ml: 300, p: 170 }, { name: "Large", ml: 400, p: 190 }];
+    const cupNote = $("#cup-note");
+    document.querySelectorAll(".cup").forEach(btn => btn.addEventListener("click", () => {
+      const i = +btn.dataset.cup, c = cups[i];
+      document.querySelectorAll(".cup").forEach(x => x.setAttribute("aria-pressed", String(x === btn)));
+      const per = rupee(c.p / c.ml * 100);
+      const msg = [
+        `Small: ${per} per 100 ml. The priciest coffee per sip, but the right one if a small is all you want.`,
+        `Medium: ${per} per 100 ml. Barely cheaper per sip than the small, and just ${rupee(cups[2].p - c.p)} short of the large. That's its job.`,
+        `Large: ${per} per 100 ml. The best rate on the menu, but only a bargain if you finish it.`,
+      ][i];
+      cupNote.textContent = msg;
+      track("times_cup", { cup: c.name.toLowerCase(), issue: 1 });
+    }));
+
+    /* ---------- checklist ---------- */
+    const boxes = [...document.querySelectorAll("#checklist-list input")];
+    const status = $("#check-status");
+    let doneTracked = false;
+    function updateChecks() {
+      const n = boxes.filter(b => b.checked).length;
+      status.textContent = n === boxes.length ? "7 of 7. Go ahead and tap Pay, guilt-free."
+        : n === 0 ? "0 of 7 ticked. Take your time."
+        : `${n} of 7 ticked. ${boxes.length - n} to go.`;
+      if (n === boxes.length && !doneTracked) { doneTracked = true; track("times_checklist_done", { issue: 1 }); }
+    }
+    boxes.forEach(b => b.addEventListener("change", updateChecks));
+    $("#reset-list").addEventListener("click", () => { boxes.forEach(b => (b.checked = false)); updateChecks(); });
+    $("#print-list").addEventListener("click", () => window.print());
+    $("#copy-list").addEventListener("click", async e => {
+      const text = "Before you tap Pay (The Café Minj Times)\n" + boxes.map((b, i) => `${i + 1}. ${b.closest("label").querySelector("b").textContent}`).join("\n") + "\njohnpaulminj.com/times/";
+      let ok = false;
+      try { await navigator.clipboard.writeText(text); ok = true; } catch {}
+      e.currentTarget.textContent = ok ? "Copied ✓" : "Select and copy the list above";
+      if (ok) track("times_checklist_copy", { issue: 1 });
+    });
+
+    /* ---------- section nav: mark the section in view ---------- */
+    const navLinks = [...document.querySelectorAll('.sections a[href^="#"]')];
+    if ("IntersectionObserver" in window) {
+      const io = new IntersectionObserver(es => es.forEach(en => {
+        if (!en.isIntersecting) return;
+        navLinks.forEach(a => a.getAttribute("href") === "#" + en.target.id ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"));
+      }), { rootMargin: "-45% 0px -50% 0px" });
+      ["lead", "calculator", "cups", "checklist", "note"].forEach(id => io.observe(document.getElementById(id)));
+    }
+  })();
+  </script>
+</body>
+</html>

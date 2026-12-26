@@ -2,6 +2,12 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <script>
+    /* Instagram bio links (utm_campaign=times...) go straight to the newspaper, skipping the portfolio intro */
+    (function () { try { var q = new URLSearchParams(location.search);
+      if (!location.hash && /^times/i.test(q.get("utm_campaign") || "")) location.replace("times/" + location.search);
+    } catch (e) {} })();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>John Paul Minj | Business Development, Market Research &amp; Marketing</title>
   <meta name="description" content="John Paul Minj: business development and account management for European industrial companies expanding into India. MBA, IIM Jammu; B.Tech ECE, NIT Puducherry. A portfolio and CV built as an interactive café, with a 30-second Express Counter for recruiters.">
@@ -70,6 +76,7 @@
         <a class="btn btn-line" href="#work" data-act="shortcut:work">My work in 30 seconds</a>
       </div>
       <button class="text-link" type="button" data-act="streetmenu">Or read the menu before you come in</button>
+      <a class="text-link times-link" href="times/" data-track="open_times">New: The Café Minj Times, Issue 1</a>
     </div>
    </div>
 
