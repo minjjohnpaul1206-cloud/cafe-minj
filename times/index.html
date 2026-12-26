@@ -176,13 +176,15 @@
       .calc-grid { grid-template-columns: 1fr 1fr; }
     }
     @media (max-width: 520px) {
+      html { scroll-padding-top: 100px; }
       body { font-size: 1rem; }
       .masthead { padding: 12px 0 8px; }
       .dateline .mid { display: none; }
       .dateline { justify-content: space-between; font-size: .8rem; }
       .story { padding-top: 18px; }
       .byline { margin-bottom: 12px; }
-      .sections ul { mask-image: linear-gradient(90deg, #000 85%, transparent); -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); }
+      .sections ul { flex-wrap: wrap; justify-content: center; gap: 0 2px; overflow: visible; padding: 2px 8px; }
+      .sections a { padding: 9px 7px; min-height: 40px; font-size: .84rem; border-bottom-width: 2px; }
       .strip { font-size: .72rem; }
       .facts { grid-template-columns: 1fr 1fr; }
       .facts div:nth-child(2) { border-right: 0; }
@@ -358,9 +360,9 @@
 
         <div class="col">
           <h3>Why the fries feel like the clever choice</h3>
-          <p>A delivery fee buys you nothing you can eat. Paying it feels like losing ₹40. Fries are something you get to hold, and they make the fee vanish, so your brain books the whole thing as "saved ₹40" instead of "spent ₹20 more". That's perceived value: what a choice feels worth, not what it costs.</p>
+          <p>A delivery fee buys you nothing you can eat, so paying it can feel like losing ₹40. Fries are something you get to hold, and they make the fee vanish, so it's easy to book the whole thing as "saved ₹40" instead of "spent ₹20 more". That's perceived value: what a choice feels worth, not what it costs.</p>
           <h3>The framing</h3>
-          <p>"Free delivery above ₹300" and "₹40 charge on orders below ₹300" are the same rule. The first sounds like a reward for spending more. The second sounds like a fine for spending less. Sellers usually pick the first wording, for obvious reasons. Thresholds like this are a common way to nudge a basket up a little; nothing sinister, just worth noticing.</p>
+          <p>"Free delivery above ₹300" and "₹40 charge on orders below ₹300" are the same rule. The first sounds like a reward for spending more. The second sounds like a fine for spending less. The first wording is the one you usually see. Either way, a threshold like this can nudge a basket up a little; it's worth noticing when it does.</p>
         </div>
 
         <aside class="box takeaway" aria-label="Takeaway">
@@ -394,8 +396,8 @@
     <!-- ================= CUPS ================= -->
     <article class="story" id="cups" aria-labelledby="cups-h">
       <p class="kicker">Brand desk · Menus</p>
-      <h2 id="cups-h">The medium cup isn't really for you</h2>
-      <p class="standfirst">Three cup sizes, three prices. One of them is mostly there to make another look good.</p>
+      <h2 id="cups-h">Why the large looks like a bargain</h2>
+      <p class="standfirst">Three cup sizes, three prices, one made-up menu. Put side by side, the gaps between the prices can change which cup feels like good value.</p>
       <div class="two-col">
         <div>
           <div class="cups" role="group" aria-label="Tap a cup to see its price per 100 ml">
@@ -425,11 +427,11 @@
           <p class="small-print">"Next 100 ml" is what the next size up costs you for its extra 100 ml. Prices are illustrative. They don't come from any real café's menu. Per-100 ml figures are rounded to the nearest rupee.</p>
         </div>
         <div class="col">
-          <p>Look at the jumps. Small to medium costs ₹50 for an extra 100 ml. Medium to large costs just ₹20 for the same 100 ml. Put next to the medium, the large looks like a steal, and that's the point. Marketers call the medium a decoy: an option few people pick, priced to push them towards the one next to it.</p>
-          <p>For the café, it works: more people trade up to the large, and the average bill goes up without a single discount sign. For you, the fix is simple: choose the size you'd finish. ₹190 for coffee you leave half-drunk is not a bargain; it's ₹190.</p>
+          <p>Look at the jumps. Going from small to medium costs ₹50 for an extra 100 ml. Going from medium to large costs only ₹20 for the same extra 100 ml. After that ₹50 step, the ₹20 step can make the large feel like a steal. That's relative pricing: we judge a price partly by what sits next to it, not only on its own.</p>
+          <p>In a menu like this, the comparison might nudge some people from the medium to the large. Whether it actually does is something only a café's own sales could show. For you, the fix is simple: choose the size you'd finish. ₹190 for coffee you leave half-drunk is not a bargain; it's ₹190.</p>
           <aside class="box" aria-label="If you run a brand">
             <h4>If you run a brand</h4>
-            <p>Three options beat two because people like to compare. But the decoy only keeps working if the bigger option is honestly worth it. Shrink the large or water it down and customers notice, then they remember.</p>
+            <p>Don't guess, test. Run the menu with a medium for a few weeks and without one for a few weeks, then compare the share of large cups sold and the average bill. Whatever you find, keep the large honestly worth its price.</p>
           </aside>
         </div>
       </div>
@@ -552,7 +554,7 @@
       const b = num("#c-basket"), f = num("#c-fee"), t = num("#c-free"), a = num("#c-add");
       if ([b, f, t, a].some(Number.isNaN)) { out.innerHTML = "<p>Use whole rupee amounts of 0 or more.</p>"; return; }
       const r = bills(b, f, t, a);
-      let html = `<p>Pay the fee: <b>${rupee(r.payFee)}</b> &nbsp;·&nbsp; Add the add-on: <b>${rupee(r.withAddon)}</b></p>`;
+      let html = `<p>Basket alone: <b>${rupee(r.payFee)}</b> &nbsp;·&nbsp; With add-on: <b>${rupee(r.withAddon)}</b></p><p class="small-print" style="font-style:normal;margin:-2px 0 8px">Both totals include delivery wherever it applies.</p>`;
       if (r.alreadyFree) {
         html += `<p class="advice">Delivery is already free. The add-on costs its full ${rupee(a)}: buy it only if you want it.</p>`;
       } else if (r.unlocks) {
@@ -578,9 +580,9 @@
       document.querySelectorAll(".cup").forEach(x => x.setAttribute("aria-pressed", String(x === btn)));
       const per = rupee(c.p / c.ml * 100);
       const msg = [
-        `Small: ${per} per 100 ml. The priciest coffee per sip, but the right one if a small is all you want.`,
-        `Medium: ${per} per 100 ml. Barely cheaper per sip than the small, and just ${rupee(cups[2].p - c.p)} short of the large. That's its job.`,
-        `Large: ${per} per 100 ml. The best rate on the menu, but only a bargain if you finish it.`,
+        `Small: ${per} per 100 ml. The highest rate per sip, and the right cup if a small is all you want.`,
+        `Medium: ${per} per 100 ml. A little cheaper per sip than the small, and only ${rupee(cups[2].p - c.p)} below the large, which can make the large look like better value.`,
+        `Large: ${per} per 100 ml. The lowest rate on this menu, but only good value if you finish it.`,
       ][i];
       cupNote.textContent = msg;
       track("times_cup", { cup: c.name.toLowerCase(), issue: 1 });
