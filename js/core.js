@@ -25,6 +25,7 @@ window.Cafe = (() => {
   const short = it => it.name.replace(/^The /, "");
 
   const savedName = store.get("name", null);
+  const fromTimes = (() => { try { const v = sessionStorage.getItem("cafeminj.backFromTimes") === "1"; sessionStorage.removeItem("cafeminj.backFromTimes"); return v; } catch { return false; } })();
   const state = {
     view: null, greeted: false, busy: false,
     step: "greet", shelf: null, pending: null,
@@ -35,6 +36,9 @@ window.Cafe = (() => {
     cupFor: null,                               // a cup for someone else: their name, your stamp
     forOther: false, renaming: false, pendingName: null,
     returning: savedName !== null,
+    /* coming back from the newspaper ("Put it back"): no tour, a welcome-back line instead of hello */
+    backFromTimes: fromTimes,
+    cameFromTimes: fromTimes,
     togo: store.get("togo", false),
     wroteOnce: false,
     queued: null,                               // an item picked from the street menu

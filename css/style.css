@@ -134,8 +134,15 @@ button { font: inherit; }
 .intro-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
 .text-link { margin-top: 14px; padding: 4px 0; background: none; border: 0; color: var(--gold-soft); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; font-size: .95rem; }
 .text-link:hover { color: var(--ivory); }
-.times-link { display: block; margin-top: 4px; font-size: .88rem; opacity: .85; }
-.times-link::before { content: "📰 "; text-decoration: none; display: inline-block; margin-right: 2px; }
+a.choice { text-decoration: none; color: inherit; }
+/* the newspaper rack inside: a real link */
+#times-rack { cursor: pointer; outline: none; }
+#times-rack .rack-top { transition: transform .28s var(--ease); }
+#times-rack:hover .rack-top, #times-rack:focus-visible .rack-top { transform: translateY(-12px); }
+#times-rack .rack-cue, #times-rack .rack-ring { opacity: 0; transition: opacity .2s; pointer-events: none; }
+#times-rack:hover .rack-cue, #times-rack:focus-visible .rack-cue { opacity: 1; }
+#times-rack:focus-visible .rack-ring { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { #times-rack .rack-top, #times-rack .rack-cue, #times-rack .rack-ring { transition: none; } }
 
 /* the menu outside */
 .street-menu { max-width: 1100px; margin: 0 auto; padding: 72px var(--gutter) 88px; text-align: center; }
@@ -667,7 +674,6 @@ svg [role="button"]:focus-visible { outline: 3px solid var(--gold-soft); outline
   .street-intro .intro-actions { order: 4; margin-top: 12px; }
   .street-intro .intro-note { order: 5; margin-top: 12px; }
   .street-intro .text-link { order: 6; align-self: flex-start; }
-  .street-intro .times-link { order: 7; }
   .street-intro .kind-badge { align-self: flex-start; margin-bottom: 8px; }
   .intro-head { margin-bottom: 10px; align-items: center; }
   .intro-face { width: 64px; }

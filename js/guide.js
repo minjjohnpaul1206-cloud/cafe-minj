@@ -12,7 +12,7 @@
     { at: "#choices", title: "Start here",
       text: "Each button is a chapter of my work: jobs, education, skills, projects. Pick one and I'll make it at the counter." },
     { at: "#scene-host", title: "Or click around the café",
-      text: "The jars, the books, the pastry case and the coffee machine all work. Click one and I'll fetch it." },
+      text: "The jars, the books, the pastry case and the coffee machine all work. Click one and I'll fetch it. Today's paper is in the rack on the counter." },
     { at: ".loyalty", title: "Your loyalty card",
       text: "Every chapter you open adds a stamp. Fill the card and a real coffee with me is on the house." },
     { at: ".topnav", title: "In a hurry?",
@@ -83,7 +83,7 @@
   addEventListener("scroll", place, { passive: true });
 
   /* first visit only: the tour starts by itself after he has said hello */
-  const auto = () => { if (!store.get("toured", false) && !state.returning) start(); };
+  const auto = () => { if (!store.get("toured", false) && !state.returning && !state.cameFromTimes) start(); };
 
   Cafe.guide = { start, auto };
 })();

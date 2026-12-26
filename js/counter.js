@@ -48,6 +48,7 @@
       + D.shelves.map(s => btn(s.label, s.sub, "shelf:" + s.id)).join("")
       + ((D.writing || []).length ? btn("Something to read?", "From my bookshelf", "books") : "")
       + ((D.learning || []).length ? btn("The frames on the wall?", "Courses I've finished", "certs") : "")
+      + `<a class="choice" href="times/?from=counter" data-track="open_times"><b>Today's paper</b><small>The Café Minj Times, Issue 1</small></a>`
       + btn("Just here for the wifi", "Bold choice", "wifi")
       + btn("I'm hiring, keep it short", "Straight to the CV", "cv"),
     shelf: () => shelfItems(state.shelf).map(i => btn(i.name + (state.stamps.includes(i.id) ? " ✓" : ""), i.kind, "item:" + i.id)).join("")
@@ -124,6 +125,8 @@
     state.pending = null; state.pendingBill = false; state.forOther = false; state.renaming = false; state.cupFor = null;
     step("greet");
     const h = new Date().getHours(), hi = h < 12 ? "Good morning" : h < 17 ? "Good afternoon" : "Good evening";
+    if (state.backFromTimes) { state.backFromTimes = false;
+      return say(`Back from the paper? I'll pop it on the rack. ${state.stamps.length ? `Your card still stands at ${cardLine()}. ` : ""}What can I get you?`); }
     if (!first) return say("What else can I tempt you with?");
     if (state.returning && (state.holder || state.name))
       return say(`${hi}, ${state.holder || state.name}. Back again? I had a feeling you would be. Your loyalty card stands at ${cardLine()}. What shall I make appear today?`);

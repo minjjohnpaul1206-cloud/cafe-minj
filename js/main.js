@@ -168,7 +168,9 @@
     el.dispatchEvent(new MouseEvent("click", { bubbles: true }));
   });
 
-  addEventListener("hashchange", route);
+  /* restored from history after reading the paper: the page is as they left it, so drop the welcome-back flag */
+  addEventListener("pageshow", e => { if (e.persisted) try { sessionStorage.removeItem("cafeminj.backFromTimes"); } catch {} });
+    addEventListener("hashchange", route);
   counter.updateStamps();
   route();
 })();

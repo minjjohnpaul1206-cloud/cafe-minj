@@ -56,6 +56,9 @@
     .dateline b { font-weight: 700; }
 
     /* ---------- section nav ---------- */
+    .putback { max-width: 1120px; margin: 10px auto 0; padding: 10px clamp(14px, 4vw, 40px); display: flex; gap: 8px 16px; align-items: center; justify-content: center; flex-wrap: wrap; text-align: center; }
+    .putback[hidden] { display: none; }
+    .putback p { margin: 0; font: 400 1.05rem/1.3 var(--hand); max-width: none; }
     .sections { position: sticky; top: 0; z-index: 10; background: rgba(244,236,218,.96); backdrop-filter: blur(4px); border-bottom: 1px solid var(--rule); }
     .sections ul { list-style: none; margin: 0 auto; padding: 0 clamp(14px, 4vw, 40px); max-width: 1120px; display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
     .sections ul::-webkit-scrollbar { display: none; }
@@ -207,7 +210,7 @@
 
   <header class="sheet" role="banner">
     <div class="strip">
-      <a href="../" data-track="times_to_portfolio">← Back to Café Minj</a>
+      <a href="../" data-track="times_to_portfolio" class="back-link">← Back to Café Minj</a>
       <span>Free. Chai not included.</span>
     </div>
     <div class="masthead">
@@ -222,6 +225,11 @@
     </div>
   </header>
 
+  <div class="putback" id="putback" hidden>
+    <p>You picked this up at the counter.</p>
+    <a class="btn solid" href="../#inside" data-putback>Put it back and return to the counter</a>
+  </div>
+
   <nav class="sections" aria-label="Sections in this issue">
     <ul>
       <li><a href="#lead">Lead story</a></li>
@@ -229,7 +237,7 @@
       <li><a href="#cups">Three cups</a></li>
       <li><a href="#checklist">Checklist</a></li>
       <li><a href="#note">From the counter</a></li>
-      <li><a href="../" data-track="times_to_portfolio">Portfolio</a></li>
+      <li><a href="../" data-track="times_to_portfolio" class="back-link">Portfolio</a></li>
     </ul>
   </nav>
 
@@ -484,7 +492,7 @@
 
     <footer>
       <p>The Café Minj Times is an independent side project by John Paul Minj. Prices in this issue are made-up examples; nothing here describes a specific company, and none of it is financial advice.</p>
-      <p><a href="../" data-track="times_to_portfolio">← Back to Café Minj</a> · <a href="#main">Back to the top</a></p>
+      <p><a href="../" data-track="times_to_portfolio" class="back-link">← Back to Café Minj</a> · <a href="#main">Back to the top</a></p>
     </footer>
   </main>
 
@@ -608,6 +616,37 @@
       try { await navigator.clipboard.writeText(text); ok = true; } catch {}
       e.currentTarget.textContent = ok ? "Copied ✓" : "Select and copy the list above";
       if (ok) track("times_checklist_copy", { issue: 1 });
+    });
+
+    /* ---------- picked up at the counter? then "Put it back" goes straight back there ---------- */
+    const fromCounter = new URLSearchParams(location.search).get("from") === "counter";
+    if (fromCounter) {
+      $("#putback").hidden = false;
+      document.querySelectorAll(".back-link").forEach(a => {
+        a.setAttribute("href", "../#inside"); a.setAttribute("data-putback", "");
+        a.textContent = a.closest(".sections") ? "Put it back" : "← Put it back";
+        a.removeAttribute("data-track");
+      });
+      document.querySelectorAll("[data-putback]").forEach(a => a.addEventListener("click", e => {
+        track("times_put_back", { issue: 1 });
+        // straight back to the counter they came from: the browser restores that page as it was
+        try { sessionStorage.setItem("cafeminj.backFromTimes", "1"); } catch {}
+        let sameSite = false; try { sameSite = new URL(document.referrer).origin === location.origin; } catch {}
+        if (sameSite && history.length > 1) { e.preventDefault(); history.back(); }
+      }));
+    }
+
+    /* in-page links scroll without adding history, so "Put it back" is always one step */
+    document.addEventListener("click", e => {
+      const a = e.target.closest('a[href^="#"]');
+      if (!a || e.defaultPrevented) return;
+      const t = document.getElementById(a.getAttribute("href").slice(1));
+      if (!t) return;
+      e.preventDefault();
+      t.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+      history.replaceState(history.state, "", a.getAttribute("href"));
+      if (!t.hasAttribute("tabindex")) t.setAttribute("tabindex", "-1");
+      t.focus({ preventScroll: true });
     });
 
     /* ---------- section nav: mark the section in view ---------- */

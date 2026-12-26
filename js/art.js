@@ -618,6 +618,66 @@ window.ART = (function () {
         <text x="0" y="517" text-anchor="middle" font-family="Mukta, sans-serif" font-weight="700" font-size="17" fill="${C.goldSoft}">Pick up here</text>
       </g>
 
+      <!-- the newspaper rack on the guest side of the counter: a real link to The Café Minj Times -->
+      <a id="times-rack" href="times/?from=counter" data-track="open_times" aria-label="Read The Café Minj Times, Issue 1">
+        <title>Read The Café Minj Times, Issue 1</title>
+        <g transform="translate(1101,0)">
+          <defs>
+            <filter id="rackShadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5"/></filter>
+            <linearGradient id="rackWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8A5233"/><stop offset="1" stop-color="#5E331D"/></linearGradient>
+            <linearGradient id="rackFront" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A2643D"/><stop offset=".55" stop-color="#7C4527"/><stop offset="1" stop-color="#5A2F19"/></linearGradient>
+            <linearGradient id="rackBrass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4D58C"/><stop offset=".5" stop-color="#C9973F"/><stop offset="1" stop-color="#8A5A16"/></linearGradient>
+            <radialGradient id="rackBolt" cx=".35" cy=".35" r=".7"><stop offset="0" stop-color="#FBE6A6"/><stop offset=".6" stop-color="#C9973F"/><stop offset="1" stop-color="#7A4E12"/></radialGradient>
+          </defs>
+          <!-- generous, invisible hit area -->
+          <rect class="rack-hit" x="-100" y="597" width="200" height="142" rx="10" fill="transparent"/>
+          <!-- soft contact shadow on the panel -->
+          <rect x="-68" y="618" width="146" height="118" rx="8" fill="#1A0D06" opacity=".38" filter="url(#rackShadow)"/>
+          <!-- back board, with grain -->
+          <rect x="-74" y="610" width="148" height="116" rx="6" fill="url(#rackWood)" ${ol(3)}/>
+          <rect x="-68" y="614" width="136" height="5" rx="2" fill="#B07A50" opacity=".55"/>
+          <path d="M-64,630 q30,-5 60,1 t64,-2 M-66,648 q34,4 70,-2 t58,3 M-62,664 q26,-3 52,2 t72,-1" stroke="#4A2717" stroke-width="1.6" fill="none" opacity=".55" stroke-linecap="round"/>
+          <!-- two copies behind, offset -->
+          <g transform="rotate(-5 -6 680)"><rect x="-58" y="624" width="108" height="86" rx="2" fill="#E9DDC2" ${ol(2.2)}/>
+            <path d="M-48,636 h88 M-48,642 h88" stroke="#2A1A12" stroke-width="1.4" opacity=".55"/></g>
+          <g transform="rotate(4 10 680)"><rect x="-46" y="621" width="108" height="88" rx="2" fill="#F1E7D0" ${ol(2.2)}/>
+            <path d="M-36,633 h88 M-36,639 h88" stroke="#2A1A12" stroke-width="1.4" opacity=".55"/><rect x="34" y="644" width="20" height="8" fill="#B5452E" opacity=".8"/></g>
+          <!-- the top copy: lifts on hover and focus -->
+          <g class="rack-top">
+            <rect x="-56" y="616" width="112" height="96" rx="2" fill="#FBF4E2" ${ol(2.4)}/>
+            <text x="0" y="628" text-anchor="middle" font-family="Mukta, sans-serif" font-weight="800" font-size="7" letter-spacing="3" fill="#1D211F">THE</text>
+            <text x="0" y="645" text-anchor="middle" font-family="Rozha One, Georgia, serif" font-size="15" textLength="100" lengthAdjust="spacingAndGlyphs" fill="#1D211F">Café Minj Times</text>
+            <path d="M-50,650 h100 M-50,653 h100" stroke="#1D211F" stroke-width="1.1"/>
+            <rect x="-50" y="657" width="34" height="10" rx="1.5" fill="#B5452E"/>
+            <text x="-33" y="664.6" text-anchor="middle" font-family="Mukta, sans-serif" font-weight="800" font-size="7" letter-spacing=".6" fill="#FFF7E6">ISSUE 1</text>
+            <text x="-13" y="665" font-family="Rozha One, Georgia, serif" font-size="9.5" textLength="40" lengthAdjust="spacingAndGlyphs" fill="#1D211F">₹40 or ₹60?</text>
+            <!-- the fries motif -->
+            <g transform="translate(34,655) scale(.9)">
+              <path d="M2,8 l1,-9 M6,8 l0,-11 M10,8 l1,-10 M14,8 l2,-8" stroke="#D99A1E" stroke-width="2.6" stroke-linecap="round"/>
+              <path d="M0,7 h16 l-2,14 h-12 z" fill="#B5452E" stroke="#1D211F" stroke-width="1.2" stroke-linejoin="round"/>
+            </g>
+            <path d="M-50,672 h30 M-50,676 h30 M-50,680 h26 M-16,672 h30 M-16,676 h30 M-16,680 h24 M18,680 h32" stroke="#4A4F4B" stroke-width="1.6" opacity=".75"/>
+            <path d="M-50,684 h100" stroke="#1D211F" stroke-width=".8" opacity=".6"/>
+          </g>
+          <!-- pocket front, in perspective -->
+          <path d="M-70,682 L70,682 L76,724 L-76,724 Z" fill="url(#rackFront)" ${ol(3)}/>
+          <path d="M-68,686 L68,686" stroke="#C88A5A" stroke-width="2" opacity=".8"/>
+          <path d="M-60,700 q30,-3 58,1 t62,-1 M-64,713 q36,3 70,-1 t60,2" stroke="#3E200F" stroke-width="1.5" fill="none" opacity=".5" stroke-linecap="round"/>
+          <rect x="-24" y="702" width="48" height="13" rx="2" fill="url(#rackBrass)" ${ol(1.6)}/>
+          <text x="0" y="711.6" text-anchor="middle" font-family="Mukta, sans-serif" font-weight="800" font-size="7.5" textLength="40" lengthAdjust="spacingAndGlyphs" fill="#3B2408">THE TIMES</text>
+          <!-- brass retaining rail with two fittings -->
+          <rect x="-72" y="672" width="144" height="6" rx="3" fill="url(#rackBrass)" ${ol(1.8)}/>
+          <circle cx="-70" cy="675" r="7.5" fill="url(#rackBolt)" ${ol(1.8)}/><path d="M-73,672 l6,6" stroke="#5A3A0C" stroke-width="1.6"/>
+          <circle cx="70" cy="675" r="7.5" fill="url(#rackBolt)" ${ol(1.8)}/><path d="M67,672 l6,6" stroke="#5A3A0C" stroke-width="1.6"/>
+          <!-- focus ring and the cue -->
+          <rect class="rack-ring" x="-86" y="604" width="172" height="128" rx="10" fill="none" stroke="#E8C48A" stroke-width="4" stroke-dasharray="10 6"/>
+          <g class="rack-cue">
+            <rect x="-132" y="572" width="264" height="32" rx="16" fill="#14354A" ${ol(2.4)}/>
+            <text x="0" y="594" text-anchor="middle" font-family="Mukta, sans-serif" font-weight="700" font-size="18" fill="#E8C48A">Read The Café Minj Times</text>
+          </g>
+        </g>
+      </a>
+
       <!-- served items live here -->
       <g id="items-layer"></g>
     </svg>`;
