@@ -741,7 +741,9 @@ svg [role="button"]:focus-visible { outline: 3px solid var(--gold-soft); outline
   .cv-paper h2 { break-after: avoid; }
   .cv-entry-head, .cv-org { break-after: avoid; }
   .cv-paper li { break-inside: avoid; }
-  .cv-photo { display: none; }                 /* the printed resume is text-only, in a standard font, for ATS */
+  *:focus, *:focus-visible { outline: none !important; box-shadow: none !important; }
+  .cv-head { flex-direction: row !important; align-items: center !important; gap: 14pt; }
+  .cv-photo { display: block !important; width: 72pt; height: 72pt; border-width: 2pt; flex: none; } /* text stays plain for ATS; the photo is just an image */
   .cv-paper, .cv-paper h1, .cv-paper h2 { font-family: Arial, Helvetica, sans-serif; }
   .cv-paper { font-size: 9.5pt; line-height: 1.32; }
   .cv-paper h1 { font-size: 19pt; margin: 0; }

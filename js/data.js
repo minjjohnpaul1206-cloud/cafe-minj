@@ -34,7 +34,7 @@ window.CAFE = {
     linkedin: "https://www.linkedin.com/in/johnpaulminj/",
     linkedinLabel: "linkedin.com/in/johnpaulminj",
     /* Your photo, shown in the CV view. */
-    photo: "assets/john.jpg",
+    photo: "assets/john-photo.jpg",
     /* Illustrated portrait (arch, transparent corners): used on the street card
        and in the speech bubble. */
     illustration: "assets/barista.webp",
